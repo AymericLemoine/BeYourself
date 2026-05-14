@@ -3,7 +3,7 @@ import PackageDescription
 
 let package = Package(
     name: "API",
-    platforms: [.iOS(.v17)],
+    platforms: [.iOS(.v17), .macOS(.v14)],
     products: [
         .library(name: "API", targets: ["API"]),
     ],
