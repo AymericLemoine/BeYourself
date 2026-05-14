@@ -1,0 +1,6 @@
+{
+  "enabledPlugins": {
+    "swiftui-pro@swiftui-agent-skill": true,
+    "swift-testing-expert@swift-testing-agent-skill": true
+  }
+}
