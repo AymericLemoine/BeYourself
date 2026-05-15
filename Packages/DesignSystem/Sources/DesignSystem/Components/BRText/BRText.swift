@@ -16,11 +16,11 @@ public struct BRText: View {
     }
 
     public var body: some View {
-        Text(text)
-            .font(style.font)
-            .tracking(style.tracking)
-            .lineSpacing(max(0, style.lineHeight - style.size))
-            .textCase(style.isUppercase ? .uppercase : nil)
-            .foregroundStyle(color)
+        Text(self.text)
+            .font(self.style.font)
+            .tracking(self.style.tracking)
+            .lineSpacing(max(0, self.style.lineHeight - self.style.size))
+            .textCase(self.style.isUppercase ? .uppercase : nil)
+            .foregroundStyle(self.color)
     }
 }

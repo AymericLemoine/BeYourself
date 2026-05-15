@@ -1,0 +1,15 @@
+{
+  "images" : [
+    {
+      "filename" : "timo-wielink-af9KuC2ESSE-unsplash.jpg",
+      "idiom" : "universal"
+    }
+  ],
+  "info" : {
+    "author" : "xcode",
+    "version" : 1
+  },
+  "properties" : {
+    "preserves-vector-representation" : true
+  }
+}

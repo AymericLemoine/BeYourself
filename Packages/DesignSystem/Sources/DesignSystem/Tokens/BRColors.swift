@@ -53,4 +53,22 @@ public extension Color {
     static let brAvatarPaletteGreen   = Color(hex: 0x00B894)
     static let brAvatarPaletteBlue    = Color(hex: 0x0984E3)
     static let brAvatarPaletteRedDeep = Color(hex: 0xD63031)
+
+    // MARK: Vibe palette — render Mélancolie at 0.7 opacity at the usage site
+    /// `#5DCAA5` — Chill 🌿
+    static let brVibeChill      = Color(hex: 0x5DCAA5)
+    /// `#EF9F27` — Hype ⚡
+    static let brVibeHype       = Color(hex: 0xEF9F27)
+    /// `#378ADD` — Focus 🎯
+    static let brVibeFocus      = Color(hex: 0x378ADD)
+    /// `#ED93B1` — Mou 🛋️
+    static let brVibeMou        = Color(hex: 0xED93B1)
+    /// `#FAC775` — Drôle 😂
+    static let brVibeDrole      = Color(hex: 0xFAC775)
+    /// `#6B9DC9` — Mélancolie 🌧️ — use at 0.7 opacity per design-system spec
+    static let brVibeMelancolie = Color(hex: 0x6B9DC9)
+    /// `#AFA9EC` — Inspiré ✨
+    static let brVibeInspire    = Color(hex: 0xAFA9EC)
+    /// `#888780` — Random 🎲
+    static let brVibeRandom     = Color(hex: 0x888780)
 }

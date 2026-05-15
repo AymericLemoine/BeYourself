@@ -24,6 +24,9 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
+		B0102C292FB5E0000072C9EF /* API */ = {isa = PBXFileReference; lastKnownFileType = wrapper; path = API; sourceTree = "<group>"; };
+		B0102C2A2FB5E0000072C9EF /* DesignSystem */ = {isa = PBXFileReference; lastKnownFileType = wrapper; path = DesignSystem; sourceTree = "<group>"; };
+		B0102C2B2FB5E0000072C9EF /* Models */ = {isa = PBXFileReference; lastKnownFileType = wrapper; path = Models; sourceTree = "<group>"; };
 		B0DFD73F2FB5C26E00FD3885 /* BeYourself.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = BeYourself.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		B0DFD74C2FB5C26F00FD3885 /* BeYourselfTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = BeYourselfTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		B0DFD7562FB5C26F00FD3885 /* BeYourselfUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = BeYourselfUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -72,9 +75,20 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
+		B0102C2C2FB5E0000072C9EF /* Packages */ = {
+			isa = PBXGroup;
+			children = (
+				B0102C292FB5E0000072C9EF /* API */,
+				B0102C2A2FB5E0000072C9EF /* DesignSystem */,
+				B0102C2B2FB5E0000072C9EF /* Models */,
+			);
+			path = Packages;
+			sourceTree = "<group>";
+		};
 		B0DFD7362FB5C26E00FD3885 = {
 			isa = PBXGroup;
 			children = (
+				B0102C2C2FB5E0000072C9EF /* Packages */,
 				B0DFD7412FB5C26E00FD3885 /* BeYourself */,
 				B0DFD74F2FB5C26F00FD3885 /* BeYourselfTests */,
 				B0DFD7592FB5C26F00FD3885 /* BeYourselfUITests */,

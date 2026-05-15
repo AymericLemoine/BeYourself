@@ -7,8 +7,19 @@ let package = Package(
     products: [
         .library(name: "DesignSystem", targets: ["DesignSystem"]),
     ],
+    dependencies: [
+        .package(url: "https://github.com/airbnb/lottie-spm.git", from: "4.5.0"),
+    ],
     targets: [
-        .target(name: "DesignSystem"),
+        .target(
+            name: "DesignSystem",
+            dependencies: [
+                .product(name: "Lottie", package: "lottie-spm"),
+            ],
+            resources: [
+                .process("Resources"),
+            ]
+        ),
         .testTarget(name: "DesignSystemTests", dependencies: ["DesignSystem"]),
     ]
 )

@@ -98,6 +98,82 @@ Live in the `DesignSystem` package, mirroring the Figma tokens 1:1. All public, 
 
 Never hardcode a hex value, font size, padding, or corner radius inside a feature view. Always `import DesignSystem` and pull from tokens.
 
+### Swift code style
+
+Two rules enforced project-wide:
+
+**1. Explicit `self.` for every instance member access.**
+
+Inside a type's methods, init bodies, and computed properties, refer to stored properties and methods through `self.`. Locals and parameters stay bare. This makes "is this an instance member or a local?" answerable at a glance, prevents accidental shadowing, and keeps diffs honest.
+
+```swift
+// ✅
+public struct BRVibePill: View {
+    private let vibe: Vibe?
+    private let action: () -> Void
+
+    public var body: some View {
+        Button(action: self.action) {
+            HStack(spacing: 6) {
+                if let vibe = self.vibe {
+                    BRVibeIcon(vibe, size: 14)
+                    Text(vibe.displayName)
+                }
+            }
+            .overlay(Capsule().strokeBorder(self.borderColor, lineWidth: 1))
+        }
+    }
+
+    private var borderColor: Color {
+        guard let vibe = self.vibe else { return Color.white.opacity(0.18) }
+        return vibe.color.opacity(0.6 * vibe.swatchOpacity)
+    }
+}
+
+// ❌ Bare property access
+public var body: some View {
+    Button(action: action) { ... }       // action is an instance prop — write self.action
+}
+```
+
+Exceptions: `static`/`enum` contexts (no `self` instance), property wrappers' projected access (`$foo` is unambiguous), and trailing closure parameters by convention (`$0`).
+
+**2. Use `guard` for early exit.**
+
+When a precondition must hold for the rest of a function/computed property to make sense, write `guard ... else { return }` at the top. Don't nest the happy path inside `if let`/`if`. Bail out first, then run linearly.
+
+```swift
+// ✅
+func openPost(_ post: Post?) {
+    guard let post else { return }
+    self.coordinator.show(post)
+}
+
+private var borderColor: Color {
+    guard let vibe = self.vibe else { return Color.white.opacity(0.18) }
+    return vibe.color.opacity(0.6 * vibe.swatchOpacity)
+}
+
+// ❌ Nested happy path
+func openPost(_ post: Post?) {
+    if let post = post {
+        self.coordinator.show(post)
+    }
+}
+```
+
+Pair `guard` with multi-condition lists (`guard let a, let b, condition else { return }`) when several invariants block the rest of the method.
+
+### Iconography
+
+**Use SF Symbols as the default image library.** Render via `Image(systemName:)` — no asset shipping, no licensing concerns, automatic vector scaling, color inheritance from `foregroundStyle`, system-tinted in Dynamic Island / SharePlay / Spotlight.
+
+- Token a symbol on the model: e.g. `Vibe.systemSymbol` returns `"leaf.fill"` for `.chill`. Consumers render `Image(systemName: vibe.systemSymbol)` — never hardcode the symbol name in a view.
+- For semantic iconography (verified badge, tab bar, banner icons), pick the closest SF Symbol that matches the Figma spec. List the chosen symbol next to the emoji fallback in the relevant model property's doc comment.
+- Keep an `emoji: String` fallback property on the model only as the VoiceOver-friendly text fallback — never render it in a view (use SF Symbols).
+- Reach for custom illustrations only when SF Symbols can't express the design intent (full illustrations, branded mascots, photo-realistic art). Those go in `DesignSystem/Resources/Illustrations.xcassets/`.
+- Animation: SF Symbols 5 effects (`.symbolEffect(.bounce)`, `.symbolEffect(.pulse)`, etc.) cover most needs in iOS 17+. Use Lottie only when you need timeline-based animation (`BRLottieView`).
+
 ### ViewModels
 
 **Each ViewModel exposes a single `State` enum that the View renders directly.** The View is a pure function of `state` — `switch viewModel.state` produces the entire UI. No scattered `@Published` flags for `isLoading`, `errorMessage`, `posts` — one source of truth.
