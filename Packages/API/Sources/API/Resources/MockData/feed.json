@@ -1,0 +1,99 @@
+{
+  "posts": [
+    {
+      "id": "post-001",
+      "user": {
+        "id": "user-anyme",
+        "username": "anyme",
+        "display_name": "Aymeric",
+        "is_verified": true,
+        "avatar": {
+          "url": "https://picsum.photos/seed/anyme-avatar/72/72",
+          "initial": "A",
+          "palette": "userGreen"
+        }
+      },
+      "photo_url": "https://picsum.photos/seed/anyme-bereal/800/1066",
+      "pip_url": "https://picsum.photos/seed/anyme-selfie/240/320",
+      "posted_at": "2026-05-15T10:08:00Z",
+      "vibe_id": "chill",
+      "realmoji_avatars": [
+        "https://picsum.photos/seed/marie-realmoji/48/48",
+        "https://picsum.photos/seed/thomas-realmoji/48/48",
+        "https://picsum.photos/seed/lena-realmoji/48/48"
+      ],
+      "realmoji_count": 8549,
+      "comments_count": 250,
+      "comments": [
+        {
+          "id": "BB7E2D8A-0000-4000-8000-000000000001",
+          "username": "marie",
+          "text": "trop beau ce moment 😍"
+        },
+        {
+          "id": "BB7E2D8A-0000-4000-8000-000000000002",
+          "username": "thomas_x",
+          "text": "haha la PIP"
+        }
+      ]
+    },
+    {
+      "id": "post-002",
+      "user": {
+        "id": "user-marie",
+        "username": "marie",
+        "display_name": "Marie",
+        "is_verified": false,
+        "avatar": {
+          "url": "https://picsum.photos/seed/marie-avatar/72/72",
+          "initial": "M",
+          "palette": "red"
+        }
+      },
+      "photo_url": "https://picsum.photos/seed/marie-bereal/800/1066",
+      "pip_url": "https://picsum.photos/seed/marie-selfie/240/320",
+      "posted_at": "2026-05-15T09:42:00Z",
+      "vibe_id": "focus",
+      "realmoji_avatars": [
+        "https://picsum.photos/seed/anyme-realmoji/48/48",
+        "https://picsum.photos/seed/thomas-realmoji/48/48"
+      ],
+      "realmoji_count": 142,
+      "comments_count": 18,
+      "comments": [
+        {
+          "id": "BB7E2D8A-0000-4000-8000-000000000010",
+          "username": "anyme",
+          "text": "courage 💪"
+        },
+        {
+          "id": "BB7E2D8A-0000-4000-8000-000000000011",
+          "username": "lena",
+          "text": "same, deadline lundi"
+        }
+      ]
+    },
+    {
+      "id": "post-003",
+      "user": {
+        "id": "user-thomas",
+        "username": "thomas_x",
+        "display_name": "Thomas",
+        "is_verified": false,
+        "avatar": {
+          "url": null,
+          "initial": "T",
+          "palette": "blue"
+        }
+      },
+      "photo_url": "https://picsum.photos/seed/thomas-bereal/800/1066",
+      "pip_url": "https://picsum.photos/seed/thomas-selfie/240/320",
+      "posted_at": "2026-05-15T08:30:00Z",
+      "vibe_id": null,
+      "realmoji_avatars": [],
+      "realmoji_count": 0,
+      "comments_count": 0,
+      "comments": []
+    }
+  ]
+}

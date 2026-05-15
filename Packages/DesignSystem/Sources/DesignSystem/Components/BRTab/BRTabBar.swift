@@ -6,22 +6,28 @@ import SwiftUI
 /// - A center camera CTA (56pt white circle, black icon) that triggers `onCameraTap`.
 ///   The camera is not part of `BRTab` — it's a one-shot action.
 /// - Floating pill background: `brBgSurfaceElevated` with a soft drop shadow.
+/// - The `.profile` tab renders the current user's avatar — pass `profilePhotoURL`
+///   (a network photo) and a `profileFallback` (initial + color) that's used
+///   when the URL is nil or while the photo loads.
 ///
 /// Sizing follows spec §8.1: pill height 64pt, internal horizontal padding 8pt.
 public struct BRTabBar: View {
     @Binding private var selected: BRTab
-    private let profileInitial: Character
+    private let profilePhotoURL: URL?
+    private let profileFallback: BRAvatarInitial
     private let notifiedTabs: Set<BRTab>
     private let onCameraTap: () -> Void
 
     public init(
         selected: Binding<BRTab>,
-        profileInitial: Character = "A",
+        profilePhotoURL: URL? = nil,
+        profileFallback: BRAvatarInitial,
         notifiedTabs: Set<BRTab> = [],
         onCameraTap: @escaping () -> Void
     ) {
         self._selected = selected
-        self.profileInitial = profileInitial
+        self.profilePhotoURL = profilePhotoURL
+        self.profileFallback = profileFallback
         self.notifiedTabs = notifiedTabs
         self.onCameraTap = onCameraTap
     }
@@ -47,7 +53,8 @@ public struct BRTabBar: View {
         BRTabBarItem(
             tab: tab,
             isSelected: self.selected == tab,
-            profileInitial: self.profileInitial,
+            profilePhotoURL: self.profilePhotoURL,
+            profileFallback: self.profileFallback,
             hasNotification: self.notifiedTabs.contains(tab),
             action: { self.selected = tab }
         )

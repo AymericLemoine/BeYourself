@@ -10,16 +10,16 @@ import SwiftUI
 /// - **Pressed** → opacity 0.7 (via internal `ButtonStyle`)
 /// - **Disabled** → opacity 0.4 (driven by `.disabled()` / `@Environment(\.isEnabled)`)
 public struct BRButton: View {
-
+    
     public enum Content {
         case label(String, leftIcon: String?, rightIcon: String?)
         case icon(String)
     }
-
+    
     private let content: Content
     private let variant: BRButtonVariant
     private let action: () -> Void
-
+    
     // MARK: - Init: label button (Primary / Secondary / Tertiary / Destructive / PillCompact)
     public init(
         _ label: String,
@@ -33,7 +33,7 @@ public struct BRButton: View {
         self.variant = style
         self.action = action
     }
-
+    
     // MARK: - Init: icon-only button
     public init(
         icon systemName: String,
@@ -44,40 +44,41 @@ public struct BRButton: View {
         self.variant = style
         self.action = action
     }
-
+    
     public var body: some View {
-        SwiftUI.Button(action: self.action) {
-            self.inner
+        Button(action: self.action) {
+            self.buttonContent
         }
         .buttonStyle(BRPressStyle())
     }
-
+    
     @ViewBuilder
-    private var inner: some View {
+    private var buttonContent: some View {
         switch self.content {
-        case let .label(text, left, right):
+        case let .label(text, leftIcon, rightIcon):
             HStack(spacing: BRSpacing.xs) {
-                if let left { self.icon(left) }
-                BRText(text, style: self.variant.textStyle, color: self.variant.foregroundColor)
-                if let right { self.icon(right) }
+                if let leftIcon { self.icon(leftIcon) }
+                BRText(text, style: self.variant.textStyle,
+                       color: self.variant.foregroundColor)
+                if let rightIcon { self.icon(rightIcon) }
             }
             .frame(height: self.variant.height)
             .padding(.horizontal, self.variant.horizontalPadding)
             .background(self.backgroundShape)
-
+            
         case let .icon(systemName):
             self.icon(systemName, size: 22)
                 .frame(width: self.variant.height, height: self.variant.height)
                 .background(self.backgroundShape)
         }
     }
-
-    private func icon(_ systemName: String, size: CGFloat = 20) -> some View {
+    
+    private func icon(_ systemName: String, size: CGFloat = 22) -> some View {
         Image(systemName: systemName)
             .font(.system(size: size, weight: .semibold))
             .foregroundStyle(self.variant.foregroundColor)
     }
-
+    
     @ViewBuilder
     private var backgroundShape: some View {
         if let bg = self.variant.backgroundColor {
@@ -91,13 +92,13 @@ public struct BRButton: View {
 /// Internal — implements pressed (opacity 0.7) and disabled (opacity 0.4) per spec §10.1.
 private struct BRPressStyle: ButtonStyle {
     @Environment(\.isEnabled) private var isEnabled
-
+    
     func makeBody(configuration: Configuration) -> some View {
         configuration.label
             .opacity(self.opacity(pressed: configuration.isPressed))
             .animation(.easeOut(duration: 0.1), value: configuration.isPressed)
     }
-
+    
     private func opacity(pressed: Bool) -> Double {
         guard self.isEnabled else { return 0.4 }
         return pressed ? 0.7 : 1.0

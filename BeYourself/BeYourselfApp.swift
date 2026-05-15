@@ -9,9 +9,12 @@ import SwiftUI
 
 @main
 struct BeYourselfApp: App {
+    @StateObject private var coordinator = AppCoordinator(services: .live)
+
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            self.coordinator.makeRoot()
+                .environmentObject(self.coordinator)
         }
     }
 }

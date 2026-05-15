@@ -20,7 +20,7 @@ public struct BRVibePill: View {
 
     public var body: some View {
         Button(action: self.action) {
-            HStack(spacing: 6) {
+            HStack(spacing: BRSpacing.xs) {
                 if let vibe = self.vibe {
                     BRVibeIcon(vibe, size: 14)
                     Text(vibe.displayName)

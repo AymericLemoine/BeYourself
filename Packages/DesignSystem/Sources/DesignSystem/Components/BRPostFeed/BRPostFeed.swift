@@ -16,44 +16,64 @@ import SwiftUI
 public struct BRPostFeed<Photo: View, PIP: View>: View {
 
     // Header
-    private let avatar: BRAvatarInitial
+    private let avatarPhotoURL: URL?
+    private let avatarFallback: BRAvatarInitial
     private let username: String
     private let isVerified: Bool
     private let timestamp: String
 
     // State + content
     private let state: BRPostFeedState
-    private let realmojiAvatars: [BRAvatarInitial]
+    private let realmojiAvatarURLs: [URL]
     private let realmojiCount: Int
     private let commentsCount: Int
     private let comments: [BRPostComment]
+
+    // Side actions (opt-in — only enabled on the feed page)
+    private let showsSideActions: Bool
+    private let sideActionsCommentBadge: String?
+    private let onSendTap: () -> Void
+    private let onCommentTap: () -> Void
+    private let onRealmojiTap: () -> Void
 
     // Photo & PIP slots
     private let photo: () -> Photo
     private let pip: () -> PIP
 
     public init(
-        avatar: BRAvatarInitial,
+        avatarPhotoURL: URL? = nil,
+        avatarFallback: BRAvatarInitial,
         username: String,
         isVerified: Bool = false,
         timestamp: String,
         state: BRPostFeedState = .default,
-        realmojiAvatars: [BRAvatarInitial] = [],
+        realmojiAvatarURLs: [URL] = [],
         realmojiCount: Int = 0,
         commentsCount: Int = 0,
         comments: [BRPostComment] = [],
+        showsSideActions: Bool = false,
+        sideActionsCommentBadge: String? = nil,
+        onSendTap: @escaping () -> Void = {},
+        onCommentTap: @escaping () -> Void = {},
+        onRealmojiTap: @escaping () -> Void = {},
         @ViewBuilder photo: @escaping () -> Photo,
         @ViewBuilder pip: @escaping () -> PIP
     ) {
-        self.avatar = avatar
+        self.avatarPhotoURL = avatarPhotoURL
+        self.avatarFallback = avatarFallback
         self.username = username
         self.isVerified = isVerified
         self.timestamp = timestamp
         self.state = state
-        self.realmojiAvatars = realmojiAvatars
+        self.realmojiAvatarURLs = realmojiAvatarURLs
         self.realmojiCount = realmojiCount
         self.commentsCount = commentsCount
         self.comments = comments
+        self.showsSideActions = showsSideActions
+        self.sideActionsCommentBadge = sideActionsCommentBadge
+        self.onSendTap = onSendTap
+        self.onCommentTap = onCommentTap
+        self.onRealmojiTap = onRealmojiTap
         self.photo = photo
         self.pip = pip
     }
@@ -68,9 +88,20 @@ public struct BRPostFeed<Photo: View, PIP: View>: View {
                             .padding(12)
                     }
                 }
+                .overlay(alignment: .trailing) {
+                    if self.showsSideActions {
+                        BRSideActionsStack(
+                            commentBadge: self.sideActionsCommentBadge,
+                            onSend: self.onSendTap,
+                            onComment: self.onCommentTap,
+                            onRealmoji: self.onRealmojiTap
+                        )
+                        .padding(.trailing, 8)
+                    }
+                }
                 .overlay(alignment: .bottomLeading) {
                     if self.state.showsRealmojis,
-                       !self.realmojiAvatars.isEmpty || self.realmojiCount > 0 {
+                       !self.realmojiAvatarURLs.isEmpty || self.realmojiCount > 0 {
                         self.realmojisBar
                             .padding(12)
                     }
@@ -83,8 +114,12 @@ public struct BRPostFeed<Photo: View, PIP: View>: View {
 
     // MARK: - Header
     private var header: some View {
-        HStack(spacing: 12) {
-            self.avatarView
+        HStack(spacing: BRSpacing.sm) {
+            BRAvatar(
+                photoURL: self.avatarPhotoURL,
+                fallback: self.avatarFallback,
+                size: .feedHeader
+            )
             VStack(alignment: .leading, spacing: 2) {
                 HStack(spacing: 4) {
                     Text(self.username)
@@ -107,29 +142,18 @@ public struct BRPostFeed<Photo: View, PIP: View>: View {
         }
     }
 
-    private var avatarView: some View {
-        ZStack {
-            Circle().fill(self.avatar.color)
-            Text(self.avatar.initial)
-                .font(.system(size: 14, weight: .semibold))
-                .foregroundStyle(Color.brTextPrimary)
-        }
-        .frame(width: 36, height: 36)
-    }
-
     // MARK: - RealMojis bar (bottom-left overlay on the photo)
     private var realmojisBar: some View {
-        HStack(spacing: 8) {
-            HStack(spacing: -8) {
-                ForEach(Array(self.realmojiAvatars.prefix(3).enumerated()), id: \.offset) { _, a in
-                    ZStack {
-                        Circle().fill(a.color)
-                        Text(a.initial)
-                            .font(.system(size: 11, weight: .semibold))
-                            .foregroundStyle(Color.brTextPrimary)
-                    }
-                    .frame(width: 24, height: 24)
-                    .overlay(Circle().strokeBorder(Color.brBgPrimary, lineWidth: 1.5))
+        HStack(spacing: BRSpacing.xs) {
+            HStack(spacing: -BRSpacing.xs) {
+                ForEach(Array(self.realmojiAvatarURLs.prefix(3).enumerated()), id: \.offset) { _, url in
+                    BRAvatar(
+                        photoURL: url,
+                        fallback: .init(initial: "?", color: .brBgSurfaceElevated),
+                        size: .realmoji,
+                        ringColor: .brBgPrimary,
+                        ringWidth: 1.5
+                    )
                 }
             }
             if self.realmojiCount > 0 {
@@ -138,8 +162,8 @@ public struct BRPostFeed<Photo: View, PIP: View>: View {
                     .foregroundStyle(Color.brTextPrimary)
             }
         }
-        .padding(.horizontal, 8)
-        .padding(.vertical, 4)
+        .padding(.horizontal, BRSpacing.xs)
+        .padding(.vertical, BRSpacing.xxs)
         .background(
             Capsule(style: .continuous)
                 .fill(Color.black.opacity(0.6))
@@ -163,7 +187,7 @@ public struct BRPostFeed<Photo: View, PIP: View>: View {
                     .font(.system(size: 14, weight: .regular))
                     .foregroundStyle(Color.brTextSecondary)
             }
-            .padding(.top, 4)
+            .padding(.top, BRSpacing.xxs)
 
             ForEach(self.comments) { c in
                 Text(self.commentLine(c))
@@ -175,9 +199,14 @@ public struct BRPostFeed<Photo: View, PIP: View>: View {
 
     private var commentsTitle: String {
         switch self.commentsCount {
-        case 0: return "Aucun commentaire"
-        case 1: return "Voir le commentaire"
-        default: return "Voir les \(self.commentsCount) commentaires"
+        case 0: 
+            return "Aucun commentaire"
+            
+        case 1:
+            return "Voir le commentaire"
+            
+        default:
+            return "Voir les \(self.commentsCount) commentaires"
         }
     }
 

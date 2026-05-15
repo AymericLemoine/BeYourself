@@ -1,11 +1,16 @@
 import SwiftUI
 
-/// A single tab inside `BRTabBar`. Renders icon (or avatar) + label, with a
-/// rounded surface-pill background when selected (§8.1 of design-system.md).
+/// A single tab inside `BRTabBar`. Renders an icon (or the user's avatar for
+/// `.profile`) + label, with a rounded surface-pill background when selected
+/// (§8.1 of design-system.md).
+///
+/// For the `.profile` tab: shows `profilePhotoURL` when present, otherwise
+/// falls back to the initial+color chip from `profileFallback`.
 struct BRTabBarItem: View {
     let tab: BRTab
     let isSelected: Bool
-    let profileInitial: Character
+    let profilePhotoURL: URL?
+    let profileFallback: BRAvatarInitial
     let hasNotification: Bool
     let action: () -> Void
 
@@ -39,7 +44,11 @@ struct BRTabBarItem: View {
                     .frame(width: 24, height: 24)
 
             case .profile:
-                self.profileAvatar
+                BRAvatar(
+                    photoURL: self.profilePhotoURL,
+                    fallback: self.profileFallback,
+                    size: .tabBar
+                )
             }
 
             if self.hasNotification {
@@ -49,13 +58,5 @@ struct BRTabBarItem: View {
                     .offset(x: 2, y: -2)
             }
         }
-    }
-
-    private var profileAvatar: some View {
-        ZStack {
-            Circle().fill(Color.brBrandAvatarGreen)
-            BRText(String(self.profileInitial), style: .captionEmphasized)
-        }
-        .frame(width: 24, height: 24)
     }
 }

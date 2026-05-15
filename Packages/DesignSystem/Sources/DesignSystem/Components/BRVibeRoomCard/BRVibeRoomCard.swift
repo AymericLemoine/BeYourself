@@ -30,7 +30,7 @@ public struct BRVibeRoomCard: View {
                     .fill(self.vibe.color.opacity(self.vibe.swatchOpacity))
                     .frame(width: 3)
 
-                VStack(alignment: .leading, spacing: 4) {
+                VStack(alignment: .leading, spacing: BRSpacing.xxs) {
                     BRVibeIcon(self.vibe, size: 22)
 
                     Text(self.vibe.subtitle)
@@ -46,14 +46,16 @@ public struct BRVibeRoomCard: View {
                         ringColor: .brBgSurface
                     )
                 }
-                .padding(.horizontal, 12)
-                .padding(.vertical, 10)
+                .padding(.horizontal, BRSpacing.sm)
+                .padding(.vertical, BRSpacing.sm)
                 .frame(maxWidth: .infinity, alignment: .leading)
             }
             .frame(width: 175)
             .background(Color.brBgSurface)
-            .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
-            .contentShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
+            .clipShape(RoundedRectangle(cornerRadius: BRRadius.md,
+                                        style: .continuous))
+            .contentShape(RoundedRectangle(cornerRadius: BRRadius.md,
+                                           style: .continuous))
         }
         .buttonStyle(.plain)
     }

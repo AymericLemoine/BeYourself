@@ -25,8 +25,8 @@ public struct BRVibeCell: View {
 
     public var body: some View {
         Button(action: self.action) {
-            HStack(spacing: 14) {
-                self.swatch
+            HStack(spacing: BRSpacing.md) {
+                self.circleIcon
                 VStack(alignment: .leading, spacing: 2) {
                     Text(self.vibe.displayName)
                         .font(.system(size: 15, weight: .semibold))
@@ -39,16 +39,17 @@ public struct BRVibeCell: View {
                 self.radio
             }
             .padding(.horizontal, BRSpacing.md)
-            .padding(.vertical, 14)
-            .frame(height: 64)
+            .padding(.vertical, BRSpacing.md)
+            .frame(minHeight: 64)
             .background(self.background)
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
     }
 
-    // MARK: - Swatch (28pt colored disc + vibe icon)
-    private var swatch: some View {
+    // MARK: - Circle icon
+    
+    private var circleIcon: some View {
         ZStack {
             Circle()
                 .fill(self.vibe.color.opacity(self.vibe.swatchOpacity))
@@ -57,7 +58,8 @@ public struct BRVibeCell: View {
         .frame(width: 28, height: 28)
     }
 
-    // MARK: - Radio (22pt)
+    // MARK: - Radio
+    
     @ViewBuilder
     private var radio: some View {
         if self.isSelected {
@@ -76,13 +78,17 @@ public struct BRVibeCell: View {
     }
 
     // MARK: - Background with per-position corners
+    
     private var background: some View {
-        let (tl, tr, bl, br) = self.position.corners
+        let (topLeadingRadius,
+             topTrailingRadius,
+             bottomLeadingRadius,
+             bottomTrailingRadius) = self.position.corners
         return UnevenRoundedRectangle(
-            topLeadingRadius: tl,
-            bottomLeadingRadius: bl,
-            bottomTrailingRadius: br,
-            topTrailingRadius: tr,
+            topLeadingRadius: topLeadingRadius,
+            bottomLeadingRadius: bottomLeadingRadius,
+            bottomTrailingRadius: bottomTrailingRadius,
+            topTrailingRadius: topTrailingRadius,
             style: .continuous
         )
         .fill(Color.brBgSurfaceElevated)

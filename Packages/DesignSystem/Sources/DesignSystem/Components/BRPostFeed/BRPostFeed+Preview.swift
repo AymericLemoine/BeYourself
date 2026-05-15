@@ -1,10 +1,11 @@
 import SwiftUI
 
-private let demoAvatar = BRAvatarInitial(initial: "A", color: .brBrandAvatarGreen)
-private let demoRealmojis: [BRAvatarInitial] = [
-    .init(initial: "M", color: .brAvatarPaletteRed),
-    .init(initial: "T", color: .brAvatarPaletteBlue),
-    .init(initial: "L", color: .brAvatarPaletteOrange),
+private let demoAvatarFallback = BRAvatarInitial(initial: "A", color: .brBrandAvatarGreen)
+private let demoAvatarPhotoURL = URL(string: "https://picsum.photos/seed/anyme-avatar/72/72")
+private let demoRealmojiURLs: [URL] = [
+    URL(string: "https://picsum.photos/seed/marie-realmoji/48/48")!,
+    URL(string: "https://picsum.photos/seed/thomas-realmoji/48/48")!,
+    URL(string: "https://picsum.photos/seed/lena-realmoji/48/48")!,
 ]
 private let demoComments: [BRPostComment] = [
     .init(username: "marie",    text: "trop beau ce moment 😍"),
@@ -25,12 +26,13 @@ private let pipGradient = LinearGradient(
 #Preview("Default") {
     ScrollView {
         BRPostFeed(
-            avatar: demoAvatar,
+            avatarPhotoURL: demoAvatarPhotoURL,
+            avatarFallback: demoAvatarFallback,
             username: "anyme",
             isVerified: true,
             timestamp: "Il y a 8 h",
             state: .default,
-            realmojiAvatars: demoRealmojis,
+            realmojiAvatarURLs: demoRealmojiURLs,
             realmojiCount: 8549,
             commentsCount: 250,
             comments: demoComments,
@@ -47,12 +49,13 @@ private let pipGradient = LinearGradient(
 #Preview("With Vibe = Chill") {
     ScrollView {
         BRPostFeed(
-            avatar: demoAvatar,
+            avatarPhotoURL: demoAvatarPhotoURL,
+            avatarFallback: demoAvatarFallback,
             username: "anyme",
             isVerified: true,
             timestamp: "Il y a 8 h",
             state: .withVibe(.chill),
-            realmojiAvatars: demoRealmojis,
+            realmojiAvatarURLs: demoRealmojiURLs,
             realmojiCount: 8549,
             commentsCount: 250,
             comments: demoComments,
@@ -69,7 +72,8 @@ private let pipGradient = LinearGradient(
 #Preview("Clean") {
     ScrollView {
         BRPostFeed(
-            avatar: demoAvatar,
+            avatarPhotoURL: demoAvatarPhotoURL,
+            avatarFallback: demoAvatarFallback,
             username: "anyme",
             isVerified: true,
             timestamp: "Il y a 8 h",

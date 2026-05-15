@@ -17,7 +17,7 @@ public struct BRVibeRoomBanner: View {
     }
 
     public var body: some View {
-        HStack(spacing: 12) {
+        HStack(spacing: BRSpacing.sm) {
             BRVibeIcon(self.vibe, kind: .banner, size: 22)
 
             VStack(alignment: .leading, spacing: 2) {
@@ -34,14 +34,14 @@ public struct BRVibeRoomBanner: View {
 
             self.sendButton
         }
-        .padding(.horizontal, 14)
-        .padding(.vertical, 12)
+        .padding(.horizontal, BRSpacing.sm)
+        .padding(.vertical, BRSpacing.sm)
         .background(
-            RoundedRectangle(cornerRadius: 14, style: .continuous)
+            RoundedRectangle(cornerRadius: BRRadius.md, style: .continuous)
                 .fill(self.vibe.color.opacity(0.12 * self.vibe.swatchOpacity))
         )
         .overlay(
-            RoundedRectangle(cornerRadius: 14, style: .continuous)
+            RoundedRectangle(cornerRadius: BRRadius.md, style: .continuous)
                 .strokeBorder(self.vibe.color.opacity(0.25 * self.vibe.swatchOpacity), lineWidth: 1)
         )
     }
@@ -51,7 +51,7 @@ public struct BRVibeRoomBanner: View {
             Text("Envoyer")
                 .font(.system(size: 13, weight: .medium))
                 .foregroundStyle(Color.brTextInverse)
-                .padding(.horizontal, 14)
+                .padding(.horizontal, BRRadius.md)
                 .padding(.vertical, 7)
                 .background(
                     Capsule(style: .continuous)

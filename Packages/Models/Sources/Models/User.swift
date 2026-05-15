@@ -24,17 +24,20 @@ public struct User: Identifiable, Codable, Hashable, Sendable {
     }
 }
 
-/// Avatar fallback identity used when we don't have a real photo to show.
-/// One initial + a named palette slot — the design system maps the slot to
-/// an actual `Color`.
+/// User avatar — photo URL when available, otherwise initial + palette fallback.
 public struct Avatar: Codable, Hashable, Sendable {
+    public let url: URL?
     public let initial: String
     public let palette: AvatarPalette
 
-    public init(initial: String, palette: AvatarPalette) {
+    public init(url: URL? = nil, initial: String, palette: AvatarPalette) {
+        self.url = url
         self.initial = String(initial.prefix(1)).uppercased()
         self.palette = palette
     }
+
+    /// `true` when the API sent a photo URL to render instead of the initial chip.
+    public var hasPhoto: Bool { self.url != nil }
 }
 
 /// Stable palette slots — `DesignSystem` knows how to render each one.

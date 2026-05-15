@@ -51,7 +51,8 @@ private struct BRTabBarPreviewWrapper: View {
     var body: some View {
         BRTabBar(
             selected: $selected,
-            profileInitial: "A",
+            profilePhotoURL: URL(string: "https://picsum.photos/seed/anyme-avatar/48/48"),
+            profileFallback: BRAvatarInitial(initial: "A", color: .brBrandAvatarGreen),
             notifiedTabs: notifiedTabs,
             onCameraTap: {}
         )

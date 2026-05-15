@@ -6,6 +6,12 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		B0102D212FB5E0000072C9EF /* Models in Frameworks */ = {isa = PBXBuildFile; productRef = B0102D112FB5E0000072C9EF /* Models */; };
+		B0102D222FB5E0000072C9EF /* API in Frameworks */ = {isa = PBXBuildFile; productRef = B0102D122FB5E0000072C9EF /* API */; };
+		B0102D232FB5E0000072C9EF /* DesignSystem in Frameworks */ = {isa = PBXBuildFile; productRef = B0102D132FB5E0000072C9EF /* DesignSystem */; };
+/* End PBXBuildFile section */
+
 /* Begin PBXContainerItemProxy section */
 		B0DFD74D2FB5C26F00FD3885 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
@@ -55,6 +61,9 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				B0102D212FB5E0000072C9EF /* Models in Frameworks */,
+				B0102D222FB5E0000072C9EF /* API in Frameworks */,
+				B0102D232FB5E0000072C9EF /* DesignSystem in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -126,6 +135,9 @@
 			);
 			name = BeYourself;
 			packageProductDependencies = (
+				B0102D112FB5E0000072C9EF /* Models */,
+				B0102D122FB5E0000072C9EF /* API */,
+				B0102D132FB5E0000072C9EF /* DesignSystem */,
 			);
 			productName = BeYourself;
 			productReference = B0DFD73F2FB5C26E00FD3885 /* BeYourself.app */;
@@ -209,6 +221,11 @@
 			);
 			mainGroup = B0DFD7362FB5C26E00FD3885;
 			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				B0102D012FB5E0000072C9EF /* XCLocalSwiftPackageReference "Packages/Models" */,
+				B0102D022FB5E0000072C9EF /* XCLocalSwiftPackageReference "Packages/API" */,
+				B0102D032FB5E0000072C9EF /* XCLocalSwiftPackageReference "Packages/DesignSystem" */,
+			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = B0DFD7402FB5C26E00FD3885 /* Products */;
 			projectDirPath = "";
@@ -619,6 +636,36 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		B0102D012FB5E0000072C9EF /* XCLocalSwiftPackageReference "Packages/Models" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = Packages/Models;
+		};
+		B0102D022FB5E0000072C9EF /* XCLocalSwiftPackageReference "Packages/API" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = Packages/API;
+		};
+		B0102D032FB5E0000072C9EF /* XCLocalSwiftPackageReference "Packages/DesignSystem" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = Packages/DesignSystem;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		B0102D112FB5E0000072C9EF /* Models */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = Models;
+		};
+		B0102D122FB5E0000072C9EF /* API */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = API;
+		};
+		B0102D132FB5E0000072C9EF /* DesignSystem */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = DesignSystem;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = B0DFD7372FB5C26E00FD3885 /* Project object */;
 }

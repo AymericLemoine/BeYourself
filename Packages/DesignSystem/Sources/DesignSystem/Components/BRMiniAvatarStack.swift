@@ -21,7 +21,8 @@ import SwiftUI
 public struct BRMiniAvatarStack: View {
     public static let defaultMaxVisible: Int = 3
 
-    private let avatars: [BRAvatarInitial]
+    private let photoURLs: [URL?]
+    private let fallbacks: [BRAvatarInitial]
     private let totalCount: Int
     private let ringColor: Color
     private let maxVisible: Int
@@ -32,35 +33,46 @@ public struct BRMiniAvatarStack: View {
         ringColor: Color = .brBgSurface,
         maxVisible: Int = BRMiniAvatarStack.defaultMaxVisible
     ) {
-        self.avatars = avatars
+        self.photoURLs = avatars.map { _ in nil }
+        self.fallbacks = avatars
         self.totalCount = totalCount ?? avatars.count
         self.ringColor = ringColor
         self.maxVisible = maxVisible
     }
 
+    public init(
+        photoURLs: [URL?],
+        fallbacks: [BRAvatarInitial],
+        totalCount: Int? = nil,
+        ringColor: Color = .brBgSurface,
+        maxVisible: Int = BRMiniAvatarStack.defaultMaxVisible
+    ) {
+        self.photoURLs = photoURLs
+        self.fallbacks = fallbacks
+        self.totalCount = totalCount ?? fallbacks.count
+        self.ringColor = ringColor
+        self.maxVisible = maxVisible
+    }
+
     public var body: some View {
-        let visible = Array(self.avatars.prefix(self.maxVisible))
-        let overflow = max(0, self.totalCount - visible.count)
+        let count = min(self.photoURLs.count, self.fallbacks.count)
+        let indices = Array(0..<count).prefix(self.maxVisible)
+        let overflow = max(0, self.totalCount - indices.count)
 
         HStack(spacing: -6) {
-            ForEach(Array(visible.enumerated()), id: \.offset) { _, avatar in
-                self.avatarView(avatar)
+            ForEach(Array(indices.enumerated()), id: \.offset) { _, index in
+                BRAvatar(
+                    photoURL: self.photoURLs[index],
+                    fallback: self.fallbacks[index],
+                    size: .mini,
+                    ringColor: self.ringColor,
+                    ringWidth: 2
+                )
             }
             if overflow > 0 {
                 self.counterView(overflow)
             }
         }
-    }
-
-    private func avatarView(_ a: BRAvatarInitial) -> some View {
-        ZStack {
-            Circle().fill(a.color)
-            Text(a.initial)
-                .font(.system(size: 10, weight: .medium))
-                .foregroundStyle(Color.brTextPrimary)
-        }
-        .frame(width: 22, height: 22)
-        .overlay(Circle().strokeBorder(self.ringColor, lineWidth: 2))
     }
 
     private func counterView(_ n: Int) -> some View {

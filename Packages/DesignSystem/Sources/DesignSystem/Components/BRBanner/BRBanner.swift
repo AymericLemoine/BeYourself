@@ -41,8 +41,8 @@ public struct BRBanner: View {
 
             BRButton(self.variant.actionLabel, style: .pillCompact, action: self.action)
         }
-        .padding(.horizontal, BRSpacing.md)
-        .padding(.vertical, BRSpacing.sm)
+        .padding(.horizontal, BRSpacing.sm)
+        .padding(.vertical, BRSpacing.md)
         .background(
             RoundedRectangle(cornerRadius: BRRadius.lg, style: .continuous)
                 .fill(Color.brBgSurface)
