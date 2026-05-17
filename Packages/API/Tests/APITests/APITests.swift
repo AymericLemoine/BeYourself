@@ -40,22 +40,22 @@ final class APITests: XCTestCase {
     // MARK: - me.json (MockMyFeedService)
 
     @MainActor
-    func test_meJSON_decodes_andHistoryHasTwoBeReals() async throws {
+    func test_meJSON_decodes_andHistoryHasTwoBeYourselfs() async throws {
         let service = MockMyFeedService(publishLatency: .zero)
         let me = try await service.fetchMe()
 
         XCTAssertEqual(me.user.username, "anyme")
-        XCTAssertEqual(me.bereals.count, 2)
-        XCTAssertEqual(me.bereals.first?.vibeId, "focus")
+        XCTAssertEqual(me.beyourselfs.count, 2)
+        XCTAssertEqual(me.beyourselfs.first?.vibeId, "focus")
         XCTAssertFalse(me.hasPostedToday()) // seed dates are old
     }
 
     @MainActor
-    func test_publish_appendsBeRealAtFront_andStampsServerSideFields() async throws {
+    func test_publish_appendsBeYourselfAtFront_andStampsServerSideFields() async throws {
         let service = MockMyFeedService(publishLatency: .zero)
         let before = try await service.fetchMe()
 
-        let draft = BeRealDraft(
+        let draft = BeYourselfDraft(
             photoUrl: URL(string: "https://example.com/back.jpg")!,
             pipUrl:   URL(string: "https://example.com/front.jpg")!,
             vibe: .melancolie,
@@ -68,8 +68,8 @@ final class APITests: XCTestCase {
         XCTAssertTrue(posted.id.hasPrefix("mine-"), "service should stamp a fresh id")
 
         let after = try await service.fetchMe()
-        XCTAssertEqual(after.bereals.count, before.bereals.count + 1)
-        XCTAssertEqual(after.bereals.first?.id, posted.id, "newest BeReal should be at index 0")
+        XCTAssertEqual(after.beyourselfs.count, before.beyourselfs.count + 1)
+        XCTAssertEqual(after.beyourselfs.first?.id, posted.id, "newest BeYourself should be at index 0")
         XCTAssertTrue(after.hasPostedToday(), "publishing should flip hasPostedToday")
     }
 
@@ -78,12 +78,12 @@ final class APITests: XCTestCase {
         let service = MockMyFeedService(publishLatency: .zero)
         var snapshots: [Int] = []
         let cancellable = service.feedPublisher
-            .sink { feed in snapshots.append(feed.bereals.count) }
+            .sink { feed in snapshots.append(feed.beyourselfs.count) }
 
         // Initial value emits immediately (CurrentValueSubject semantics).
         XCTAssertEqual(snapshots, [2])
 
-        _ = try await service.publish(BeRealDraft(
+        _ = try await service.publish(BeYourselfDraft(
             photoUrl: URL(string: "https://example.com/x.jpg")!,
             pipUrl:   URL(string: "https://example.com/y.jpg")!
         ))
@@ -92,9 +92,9 @@ final class APITests: XCTestCase {
         _ = cancellable
     }
 
-    // MARK: - friends_bereals.json (MockVibeRoomsService)
+    // MARK: - friends_beyourselfs.json (MockVibeRoomsService)
 
-    func test_friendsBeRealsJSON_decodesAndProducesThreeRooms_orderedByParticipants() async throws {
+    func test_friendsBeYourselfsJSON_decodesAndProducesThreeRooms_orderedByParticipants() async throws {
         let service = MockVibeRoomsService(latency: .zero)
         let rooms = try await service.fetchActiveRooms()
 
@@ -112,7 +112,7 @@ final class APITests: XCTestCase {
         XCTAssertEqual(rooms[2].participants.count, 3)
     }
 
-    func test_vibeRoomsService_marieRoom_collapsesHerThreeBeRealsIntoOneMember() async throws {
+    func test_vibeRoomsService_marieRoom_collapsesHerThreeBeYourselfsIntoOneMember() async throws {
         let service = MockVibeRoomsService(latency: .zero)
         let rooms = try await service.fetchActiveRooms()
         let evasion = rooms.first { $0.vibe == .evasion }
@@ -120,7 +120,7 @@ final class APITests: XCTestCase {
         XCTAssertNotNil(evasion)
         let marie = evasion?.members.first { $0.user.username == "marie" }
         XCTAssertNotNil(marie, "marie should be in the Evasion room")
-        XCTAssertEqual(marie?.bereals.count, 3, "marie's 3 BeReals should be grouped under one member")
+        XCTAssertEqual(marie?.beyourselfs.count, 3, "marie's 3 BeYourselfs should be grouped under one member")
         XCTAssertEqual(marie?.additionalCount, 2, "+2 multi-badge")
     }
 

@@ -2,7 +2,7 @@ import SwiftUI
 import DesignSystem
 import Models
 
-/// Review-and-send screen shown after the user "captures" a BeReal. Pure
+/// Review-and-send screen shown after the user "captures" a BeYourself. Pure
 /// function of `viewModel.state`. Per the case-study scope the camera is not
 /// wired up — we render a default illustration shipped in the DesignSystem
 /// package. Only the Vibe pill and the Envoyer CTA are interactive.
@@ -38,7 +38,7 @@ struct PublishView: View {
     
     private var navBar: some View {
         ZStack {
-            Text("BeReal.")
+            Text("BeYourself.")
                 .font(.system(size: 24, weight: .bold))
                 .foregroundStyle(Color.brTextPrimary)
             HStack {
@@ -62,12 +62,12 @@ struct PublishView: View {
     private var photoBlock: some View {
         BRPostPhoto(
             photo: {
-                Image("BeReal/Back", bundle: DesignSystemBundle.bundle)
+                Image("BeYourself/Back", bundle: DesignSystemBundle.bundle)
                     .resizable()
                     .scaledToFill()
             },
             pip: {
-                Image("BeReal/Front", bundle: DesignSystemBundle.bundle)
+                Image("BeYourself/Front", bundle: DesignSystemBundle.bundle)
                     .resizable()
                     .scaledToFill()
             }
@@ -168,7 +168,7 @@ struct PublishView: View {
 
     // MARK: - Publishing overlay
     
-    // Didn't do a proper loading animation as the BeReal. app already have one
+    // Didn't do a proper loading animation as the BeYourself. app already have one
     private var publishingOverlay: some View {
         ZStack {
             Color.black.opacity(0.55).ignoresSafeArea()

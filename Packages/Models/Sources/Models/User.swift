@@ -1,6 +1,6 @@
 import Foundation
 
-/// A BeReal user. Sent down from the mock JSON; consumed by the home feed,
+/// A BeYourself user. Sent down from the mock JSON; consumed by the home feed,
 /// post header, avatar bar, etc.
 public struct User: Identifiable, Codable, Hashable, Sendable {
     public let id: String

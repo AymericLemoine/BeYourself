@@ -3,7 +3,7 @@ import Combine
 import API
 import Models
 
-/// Publish-flow ViewModel. The user has just "captured" a BeReal (mocked
+/// Publish-flow ViewModel. The user has just "captured" a BeYourself (mocked
 /// with a bundled illustration) and is on the review screen.
 ///
 /// State is split between:
@@ -21,12 +21,12 @@ final class PublishViewModel: ObservableObject {
     // MARK: - Dependencies
     private let myFeedService: MyFeedService
     private let onClose: () -> Void
-    private let onSend: (MyBeReal) -> Void
+    private let onSend: (MyBeYourself) -> Void
 
     init(
         myFeedService: MyFeedService,
         onClose: @escaping () -> Void = {},
-        onSend: @escaping (MyBeReal) -> Void = { _ in }
+        onSend: @escaping (MyBeYourself) -> Void = { _ in }
     ) {
         self.myFeedService = myFeedService
         self.onClose = onClose
@@ -64,7 +64,7 @@ final class PublishViewModel: ObservableObject {
         Task { [weak self] in
             guard let self else { return }
             do {
-                let posted = try await self.myFeedService.publish(self.draft.toBeRealDraft())
+                let posted = try await self.myFeedService.publish(self.draft.toBeYourselfDraft())
                 self.onSend(posted)
             } catch {
                 // V1: just fall back to editing. A real impl would surface a loading animation.

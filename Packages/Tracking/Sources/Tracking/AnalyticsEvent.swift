@@ -12,8 +12,8 @@ public enum AnalyticsEvent: Sendable, Equatable {
 
     case vibePickerOpened(source: VibePickerSource = .publishScreen)
     case vibePickerDismissed
-    /// Existing `bereal_published` event, extended with vibe context.
-    case berealPublished(vibeSelected: Bool, vibeValue: String?, isBonusBeReal: Bool)
+    /// Existing `beyourself_published` event, extended with vibe context.
+    case beyourselfPublished(vibeSelected: Bool, vibeValue: String?, isBonusBeYourself: Bool)
 
     // MARK: Layer 2 — Vibe Pulse
 

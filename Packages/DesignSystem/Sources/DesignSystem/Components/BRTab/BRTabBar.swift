@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// Floating BeReal-style tab bar. Matches the Figma Tab Bar set (node 113:307).
+/// Floating BeYourself-style tab bar. Matches the Figma Tab Bar set (node 113:307).
 ///
 /// - 4 selectable tabs (`BRTab`) — selected state is driven by a `Binding<BRTab>`.
 /// - A center camera CTA (56pt white circle, black icon) that triggers `onCameraTap`.

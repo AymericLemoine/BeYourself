@@ -13,7 +13,7 @@ import Models
 
 private extension VibeRoom {
     static var previewChill: VibeRoom {
-        VibeRoom(vibe: .chill, bereals: [
+        VibeRoom(vibe: .chill, beyourselfs: [
             .preview(id: "1", username: "marie", initial: "M", palette: .red,    seed: "marie"),
             .preview(id: "2", username: "thomas", initial: "T", palette: .blue,  seed: "thomas"),
             .preview(id: "3", username: "lena", initial: "L", palette: .orange,  seed: "lena"),
@@ -22,7 +22,7 @@ private extension VibeRoom {
     }
 
     static var previewMelancolie: VibeRoom {
-        VibeRoom(vibe: .melancolie, bereals: [
+        VibeRoom(vibe: .melancolie, beyourselfs: [
             .preview(id: "5", username: "ana", initial: "A", palette: .red,     seed: "ana"),
             .preview(id: "6", username: "kai", initial: "K", palette: .orange,  seed: "kai"),
             .preview(id: "7", username: "noa", initial: "N", palette: .purple,  seed: "noa")
@@ -30,15 +30,15 @@ private extension VibeRoom {
     }
 }
 
-private extension FriendBeReal {
+private extension FriendBeYourself {
     static func preview(
         id: String,
         username: String,
         initial: String,
         palette: AvatarPalette,
         seed: String
-    ) -> FriendBeReal {
-        FriendBeReal(
+    ) -> FriendBeYourself {
+        FriendBeYourself(
             id: id,
             user: User(
                 id: "user-\(username)",

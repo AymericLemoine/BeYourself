@@ -24,7 +24,7 @@ struct FeedView: View {
     
     private var navBar: some View {
         ZStack {
-            Text("BeReal.")
+            Text("BeYourself.")
                 .font(.system(size: 24, weight: .bold))
                 .foregroundStyle(Color.brTextPrimary)
             HStack {
@@ -84,7 +84,7 @@ struct FeedView: View {
     private var content: some View {
         switch self.viewModel.state {
         case .idle, .loading:
-            // Didn't do a proper loading state as it is already in the BeReal. app
+            // Didn't do a proper loading state as it is already in the BeYourself. app
             // And feed is already populated in order to not see a loading animation
             VStack(spacing: .zero) {
                 Spacer()
@@ -107,10 +107,10 @@ struct FeedView: View {
     private var emptyView: some View {
         VStack(spacing: BRSpacing.sm) {
             Spacer()
-            Text("No BeReals yet")
+            Text("No BeYourselfs yet")
                 .font(.system(size: 17, weight: .semibold))
                 .foregroundStyle(Color.brTextPrimary)
-            Text("Your friends' BeReals will appear as soon as they post.")
+            Text("Your friends' BeYourselfs will appear as soon as they post.")
                 .font(.system(size: 14))
                 .foregroundStyle(Color.brTextSecondary)
                 .multilineTextAlignment(.center)

@@ -5,7 +5,7 @@ public extension Post {
     static func fixture(
         id: String = "post-001",
         user: User = .fixture(),
-        photoUrl: URL = URL(string: "https://picsum.photos/seed/anyme-bereal/800/1066")!,
+        photoUrl: URL = URL(string: "https://picsum.photos/seed/anyme-beyourself/800/1066")!,
         pipUrl: URL = URL(string: "https://picsum.photos/seed/anyme-selfie/240/320")!,
         postedAt: Date = ISO8601DateFormatter().date(from: "2026-05-15T10:08:00Z")!,
         vibeId: String? = "chill",

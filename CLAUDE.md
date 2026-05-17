@@ -1,6 +1,6 @@
 # BeYourself — iOS Case Study
 
-> Codebase conventions for the BeReal Product Engineer case study. iOS app implementing one retention-focused feature end-to-end. See `design-system.md` for visual reference; this file owns code conventions.
+> Codebase conventions for the BeYourself iOS case study. App implementing one retention-focused feature end-to-end. See `design-system.md` for visual reference; this file owns code conventions.
 
 ## Stack
 

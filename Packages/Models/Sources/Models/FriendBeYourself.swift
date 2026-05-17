@@ -1,11 +1,11 @@
 import Foundation
 
-/// One friend's BeReal for today — carries enough payload to render both the
+/// One friend's BeYourself for today — carries enough payload to render both the
 /// Vibe Pulse carousel (vibe + user) and the Vibe Room detail grid
 /// (photo + pip + unread-DM badge). The richer `Post` model used by the main
 /// feed adds comments, realmojis, etc.; here we keep only what the room
 /// screen needs.
-public struct FriendBeReal: Identifiable, Codable, Hashable, Sendable {
+public struct FriendBeYourself: Identifiable, Codable, Hashable, Sendable {
     public let id: String
     public let user: User
     public let vibeId: String

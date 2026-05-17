@@ -1,7 +1,7 @@
 import Foundation
 import Models
 
-/// Mock impl — reads `friends_bereals.json` and returns today's rooms,
+/// Mock impl — reads `friends_beyourselfs.json` and returns today's rooms,
 /// sorted by participant count desc (handled inside
 /// `VibeRoom.rooms(from:)`).
 ///
@@ -19,7 +19,7 @@ public final class MockVibeRoomsService: VibeRoomsService {
 
     public init(
         latency: Duration = .milliseconds(200),
-        fileName: String = "friends_bereals.json"
+        fileName: String = "friends_beyourselfs.json"
     ) {
         self.latency = latency
         self.fileName = fileName
@@ -27,7 +27,7 @@ public final class MockVibeRoomsService: VibeRoomsService {
 
     public func fetchActiveRooms() async throws -> [VibeRoom] {
         try await Task.sleep(for: self.latency)
-        let payload: FriendsBeRealsPayload = try Bundle.module.decode(self.fileName)
+        let payload: FriendsBeYourselfsPayload = try Bundle.module.decode(self.fileName)
         return VibeRoom.rooms(
             from: payload.today,
             unreadByVibe: payload.unreadByVibe ?? [:]
@@ -35,7 +35,7 @@ public final class MockVibeRoomsService: VibeRoomsService {
     }
 }
 
-private struct FriendsBeRealsPayload: Decodable {
-    let today: [FriendBeReal]
+private struct FriendsBeYourselfsPayload: Decodable {
+    let today: [FriendBeYourself]
     let unreadByVibe: [String: Int]?
 }

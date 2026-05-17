@@ -46,10 +46,10 @@ enum FeatureTestHelper {
         )
     }
 
-    // MARK: - My BeReal
+    // MARK: - My BeYourself
 
-    static func myBeReal(at offset: TimeInterval = -3600) -> MyBeReal {
-        MyBeReal(
+    static func myBeYourself(at offset: TimeInterval = -3600) -> MyBeYourself {
+        MyBeYourself(
             id: "mine-\(Int.random(in: 1...9999))",
             photoUrl: URL(string: "https://example.com/me.jpg")!,
             pipUrl: URL(string: "https://example.com/me-pip.jpg")!,
@@ -60,7 +60,7 @@ enum FeatureTestHelper {
     }
 
     static func myFeed(hasPostedToday: Bool) -> MyFeed {
-        // `hasPostedToday()` returns true iff the latest BeReal is in the
+        // `hasPostedToday()` returns true iff the latest BeYourself is in the
         // same calendar day as `now`. We bake that in with a small offset.
         let offset: TimeInterval = hasPostedToday ? -60 : -(60 * 60 * 24 * 3)
         let me = User(
@@ -69,18 +69,18 @@ enum FeatureTestHelper {
             isVerified: true,
             avatar: Avatar(initial: "M", palette: .userGreen)
         )
-        return MyFeed(user: me, bereals: [FeatureTestHelper.myBeReal(at: offset)])
+        return MyFeed(user: me, beyourselfs: [FeatureTestHelper.myBeYourself(at: offset)])
     }
 
-    // MARK: - Friend BeReals + Vibe Rooms
+    // MARK: - Friend BeYourselfs + Vibe Rooms
 
-    static func friendBeReal(
+    static func friendBeYourself(
         id: String = "fb-1",
         user: User = FeatureTestHelper.alice,
         vibe: Vibe = .evasion,
         unreadDmCount: Int = 0
-    ) -> FriendBeReal {
-        FriendBeReal(
+    ) -> FriendBeYourself {
+        FriendBeYourself(
             id: id,
             user: user,
             vibeId: vibe.rawValue,
@@ -94,8 +94,8 @@ enum FeatureTestHelper {
     /// 3-friend room with the given vibe. Population sits at the minimum
     /// for `VibeRoom.rooms(from:)` to yield a non-nil entry.
     static func room(vibe: Vibe = .evasion, friends: Int = 3) -> VibeRoom {
-        let bereals = (0..<friends).map { i in
-            FeatureTestHelper.friendBeReal(
+        let beyourselfs = (0..<friends).map { i in
+            FeatureTestHelper.friendBeYourself(
                 id: "fb-\(i)",
                 user: User(
                     id: "user-\(i)",
@@ -106,7 +106,7 @@ enum FeatureTestHelper {
                 vibe: vibe
             )
         }
-        return VibeRoom(vibe: vibe, bereals: bereals)
+        return VibeRoom(vibe: vibe, beyourselfs: beyourselfs)
     }
 
     // MARK: - Care Mode

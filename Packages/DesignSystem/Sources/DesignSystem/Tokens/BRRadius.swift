@@ -8,7 +8,7 @@ public enum BRRadius {
     public static let md:   CGFloat = 12
     /// `16pt` — cards, list groups, search bar, banners.
     public static let lg:   CGFloat = 16
-    /// `20pt` — main BeReal photos, suggestion cards.
+    /// `20pt` — main BeYourself photos, suggestion cards.
     public static let xl:   CGFloat = 20
     /// Fully rounded — primary/secondary buttons, tab bar, badges.
     public static let pill: CGFloat = 9999

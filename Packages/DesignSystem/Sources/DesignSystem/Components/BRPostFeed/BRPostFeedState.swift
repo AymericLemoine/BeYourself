@@ -1,7 +1,7 @@
 import Foundation
 import Models
 
-/// State variants for `BRPostFeed` — mirrors the Figma `Post BeReal` set
+/// State variants for `BRPostFeed` — mirrors the Figma `Post BeYourself` set
 /// (node 102:135) which exposes `state` × `vibe` properties.
 public enum BRPostFeedState: Equatable, Sendable {
     /// Standard feed post — header + photo + PIP + realmojis bar + comments.

@@ -61,8 +61,8 @@ final class StubMyFeedService: MyFeedService, @unchecked Sendable {
 
     /// Result returned by `publish(_:)`. Defaults to a failure so tests
     /// must explicitly opt-in to a successful publish path.
-    var publishResult: Result<MyBeReal, Error> = .failure(FeatureTestHelper.TestError.boom)
-    private(set) var publishedDrafts: [BeRealDraft] = []
+    var publishResult: Result<MyBeYourself, Error> = .failure(FeatureTestHelper.TestError.boom)
+    private(set) var publishedDrafts: [BeYourselfDraft] = []
 
     init(seed: MyFeed) {
         self.subject = CurrentValueSubject(seed)
@@ -70,7 +70,7 @@ final class StubMyFeedService: MyFeedService, @unchecked Sendable {
 
     func fetchMe() async throws -> MyFeed { self.subject.value }
 
-    func publish(_ draft: BeRealDraft) async throws -> MyBeReal {
+    func publish(_ draft: BeYourselfDraft) async throws -> MyBeYourself {
         self.publishedDrafts.append(draft)
         switch self.publishResult {
         case .success(let me): return me

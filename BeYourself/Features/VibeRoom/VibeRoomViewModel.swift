@@ -6,7 +6,7 @@ import Models
 ///
 /// Reads from a pre-fetched `VibeRoom` (handed in by the coordinator when the
 /// user taps a carousel card) — there's no extra fetch, the room already
-/// carries the friends' BeReals. The state is therefore always `.loaded`
+/// carries the friends' BeYourselfs. The state is therefore always `.loaded`
 /// from `init`; loading / error / empty cases would only show up if the room
 /// detail moved to a dedicated endpoint later.
 @MainActor

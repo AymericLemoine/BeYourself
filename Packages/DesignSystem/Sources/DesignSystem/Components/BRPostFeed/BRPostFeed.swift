@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// Feed post — matches the Figma `Post BeReal` set (node 102:135).
+/// Feed post — matches the Figma `Post BeYourself` set (node 102:135).
 ///
 /// Composes 3 layers around the atomic `BRPostPhoto`:
 /// 1. **Header** — avatar + username + verified badge + timestamp + menu

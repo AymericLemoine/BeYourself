@@ -1,7 +1,7 @@
 import SwiftUI
 import Models
 
-/// Bottom sheet that lets the user pick (or clear) a vibe for their BeReal.
+/// Bottom sheet that lets the user pick (or clear) a vibe for their BeYourself.
 /// Matches the Figma "Choisis une vibe" sheet (node 216:2617).
 ///
 /// UX detail: when the user taps a cell, the selection is shown locally

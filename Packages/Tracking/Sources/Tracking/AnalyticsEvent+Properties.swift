@@ -18,11 +18,11 @@ extension AnalyticsEvent {
         case .vibePickerDismissed:
             return [:]
 
-        case .berealPublished(let vibeSelected, let vibeValue, let isBonus):
+        case .beyourselfPublished(let vibeSelected, let vibeValue, let isBonus):
             return [
                 "vibe_selected": vibeSelected,
                 "vibe_value": vibeValue ?? NSNull(),
-                "is_bonus_bereal": isBonus
+                "is_bonus_beyourself": isBonus
             ]
 
         case .pulseViewed(let roomsAvailable, let userInRoom):

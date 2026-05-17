@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// BeReal-styled button. Matches the Figma Button set (node 81:125).
+/// BeYourself-styled button. Matches the Figma Button set (node 81:125).
 ///
 /// Two initializers:
 /// - **Label** (with optional left/right SF Symbol icons): `BRButton("Suivre", style: .primary) { ... }`

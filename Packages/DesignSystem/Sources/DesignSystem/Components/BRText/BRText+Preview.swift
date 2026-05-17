@@ -55,7 +55,7 @@ private func label(for style: BRTextStyle) -> String {
 
 private func sample(for style: BRTextStyle) -> String {
     switch style {
-    case .logo:              return "BeReal."
+    case .logo:              return "BeYourself."
     case .titleLarge:        return "Title Large"
     case .title:             return "Réglages"
     case .bodyEmphasized:    return "Body Emphasized"

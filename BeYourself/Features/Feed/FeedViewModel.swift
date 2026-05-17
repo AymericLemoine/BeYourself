@@ -13,7 +13,7 @@ import Models
 ///
 /// **Composition** — the feed list itself contains only friends' posts. The
 /// `MyFeedService` subscription only powers `hasPostedToday`, which the view
-/// uses to swap the "publish a BeReal" banner for a confirmation text once
+/// uses to swap the "publish a BeYourself" banner for a confirmation text once
 /// the user has posted.
 @MainActor
 final class FeedViewModel: ObservableObject {

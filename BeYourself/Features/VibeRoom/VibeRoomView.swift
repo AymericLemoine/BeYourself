@@ -9,7 +9,7 @@ import Models
 /// - Action row — close X (left), chat button (right)
 /// - Hero — big vibe emoji + title + "subtitle · N amis"
 /// - `BRVibeRoomBanner` — vibe-tinted invite to send a collective message
-/// - 2-column grid of `BRVibeRoomTile` (each friend's BeReal)
+/// - 2-column grid of `BRVibeRoomTile` (each friend's BeYourself)
 ///
 /// The screen background is a vibe-tinted halo (`brVibeHalo`) so each room
 /// feels distinct without the rest of the chrome changing.
@@ -106,12 +106,12 @@ struct VibeRoomView: View {
                     avatarFallback: member.user.avatar.brFallback,
                     unreadCount: member.unreadDmCount,
                     badgeColor: self.viewModel.room.vibe.color,
-                    pageCount: member.bereals.count,
+                    pageCount: member.beyourselfs.count,
                     photo: { index in
-                        self.photoImage(member.bereals[index].photoUrl)
+                        self.photoImage(member.beyourselfs[index].photoUrl)
                     },
                     pip: { index in
-                        self.photoImage(member.bereals[index].pipUrl)
+                        self.photoImage(member.beyourselfs[index].pipUrl)
                     }
                 ) {
                     self.viewModel.tapDM(member.user)

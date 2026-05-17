@@ -1,6 +1,6 @@
 import Foundation
 
-/// The 4 navigable destinations in the BeReal-style tab bar.
+/// The 4 navigable destinations in the BeYourself-style tab bar.
 /// The center "camera" button is **not** a tab — it's a separate CTA on `BRTabBar`.
 public enum BRTab: Hashable, CaseIterable, Sendable {
     case home

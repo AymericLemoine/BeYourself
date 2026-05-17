@@ -13,7 +13,7 @@ extension AnalyticsEvent {
         switch self {
         case .vibePickerOpened:         return "vibe_picker_opened"
         case .vibePickerDismissed:      return "vibe_picker_dismissed"
-        case .berealPublished:          return "bereal_published"
+        case .beyourselfPublished:          return "beyourself_published"
         case .pulseViewed:              return "pulse_viewed"
         case .pulseCardShown:           return "pulse_card_shown"
         case .pulseCardTapped:          return "pulse_card_tapped"

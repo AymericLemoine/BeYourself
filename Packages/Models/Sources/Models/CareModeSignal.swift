@@ -21,7 +21,7 @@ public struct FriendInCarePattern: Identifiable, Codable, Hashable, Sendable {
 /// Server-pushed Care Mode signal for the current user. Holds the list of
 /// the user's friends currently in Pattern Mélancolie, filtered by the
 /// rules described in `spec-care-mode.md` §2.2 (bidirectional friends,
-/// recent interactions, active on BeReal). Empty when no friend is in
+/// recent interactions, active on BeYourself). Empty when no friend is in
 /// pattern — the banner hides itself.
 public struct CareModeSignal: Codable, Hashable, Sendable {
     public let friendsInPattern: [FriendInCarePattern]

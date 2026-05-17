@@ -1,6 +1,6 @@
 import Foundation
 
-/// Who can see a BeReal once it's published.
+/// Who can see a BeYourself once it's published.
 public enum Audience: String, Codable, CaseIterable, Hashable, Sendable {
     /// Visible to everyone (Discovery feed).
     case everyone

@@ -21,8 +21,8 @@ extension PublishViewModel {
         /// Photo URLs are stubbed here — when real capture wires in, the
         /// camera flow will provide them. For now they reference the
         /// DesignSystem-bundled placeholder images via stable picsum seeds.
-        func toBeRealDraft() -> BeRealDraft {
-            BeRealDraft(
+        func toBeYourselfDraft() -> BeYourselfDraft {
+            BeYourselfDraft(
                 photoUrl: DraftState.defaultPhotoUrl,
                 pipUrl: DraftState.defaultPipUrl,
                 vibe: self.vibe,

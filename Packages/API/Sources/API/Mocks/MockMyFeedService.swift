@@ -32,11 +32,11 @@ public final class MockMyFeedService: MyFeedService {
         self.subject.value
     }
 
-    public func publish(_ draft: BeRealDraft) async throws -> MyBeReal {
+    public func publish(_ draft: BeYourselfDraft) async throws -> MyBeYourself {
         try await Task.sleep(for: self.publishLatency)
 
         let now = Date()
-        let new = MyBeReal(
+        let new = MyBeYourself(
             id: "mine-\(Int(now.timeIntervalSince1970))",
             photoUrl: draft.photoUrl,
             pipUrl: draft.pipUrl,
@@ -47,7 +47,7 @@ public final class MockMyFeedService: MyFeedService {
 
         var snapshot = self.subject.value
         // Newest-first ordering, matches our seed JSON.
-        snapshot.bereals.insert(new, at: 0)
+        snapshot.beyourselfs.insert(new, at: 0)
         self.subject.send(snapshot)
 
         return new
@@ -66,6 +66,6 @@ public final class MockMyFeedService: MyFeedService {
             isVerified: false,
             avatar: Avatar(initial: "?", palette: .userGreen)
         ),
-        bereals: []
+        beyourselfs: []
     )
 }

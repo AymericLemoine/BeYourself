@@ -1,7 +1,7 @@
 import SwiftUI
 import Models
 
-/// Horizontal stack of overlapping 22pt avatars (BeReal Vibe Pulse pattern).
+/// Horizontal stack of overlapping 22pt avatars (BeYourself Vibe Pulse pattern).
 ///
 /// - Shows up to 3 avatars, ringed in `ringColor` (typically the parent's
 ///   background so the rings cut clean overlap notches).

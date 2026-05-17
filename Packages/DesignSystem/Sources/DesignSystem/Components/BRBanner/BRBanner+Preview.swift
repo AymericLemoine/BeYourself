@@ -13,7 +13,7 @@ import SwiftUI
 
 #Preview("Custom message") {
     VStack(spacing: BRSpacing.md) {
-        BRBanner(variant: .alert, message: "Tu rates 3 BeReals par semaine sans notifs.") {}
+        BRBanner(variant: .alert, message: "Tu rates 3 BeYourselfs par semaine sans notifs.") {}
         BRBanner(variant: .vibeAnnouncement, message: "Marie a tagué Chill. Rejoins le mood.") {}
     }
     .padding(BRSpacing.md)

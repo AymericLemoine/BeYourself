@@ -9,7 +9,7 @@ final class TrackingTests: XCTestCase {
         let pairs: [(AnalyticsEvent, String)] = [
             (.vibePickerOpened(),                                                    "vibe_picker_opened"),
             (.vibePickerDismissed,                                                   "vibe_picker_dismissed"),
-            (.berealPublished(vibeSelected: true, vibeValue: "chill", isBonusBeReal: false), "bereal_published"),
+            (.beyourselfPublished(vibeSelected: true, vibeValue: "chill", isBonusBeYourself: false), "beyourself_published"),
             (.pulseViewed(roomsAvailableCount: 0, userInRoomCount: 0),               "pulse_viewed"),
             (.pulseCardShown(vibe: "chill", friendCount: 5, cardPosition: 1, userIsInRoom: true), "pulse_card_shown"),
             (.pulseCardTapped(vibe: "chill", friendCount: 5, cardPosition: 1, userIsInRoom: true), "pulse_card_tapped"),
@@ -28,20 +28,20 @@ final class TrackingTests: XCTestCase {
 
     // MARK: - Per-event properties
 
-    func test_berealPublished_serializesAllProperties() {
+    func test_beyourselfPublished_serializesAllProperties() {
         let props = AnalyticsEvent
-            .berealPublished(vibeSelected: true, vibeValue: "chill", isBonusBeReal: false)
+            .beyourselfPublished(vibeSelected: true, vibeValue: "chill", isBonusBeYourself: false)
             .properties
 
-        XCTAssertEqual(props.keys.sorted(), ["is_bonus_bereal", "vibe_selected", "vibe_value"])
+        XCTAssertEqual(props.keys.sorted(), ["is_bonus_beyourself", "vibe_selected", "vibe_value"])
         XCTAssertEqual(props["vibe_selected"] as? Bool, true)
         XCTAssertEqual(props["vibe_value"] as? String, "chill")
-        XCTAssertEqual(props["is_bonus_bereal"] as? Bool, false)
+        XCTAssertEqual(props["is_bonus_beyourself"] as? Bool, false)
     }
 
-    func test_berealPublished_emitsNSNullForMissingVibe() {
+    func test_beyourselfPublished_emitsNSNullForMissingVibe() {
         let props = AnalyticsEvent
-            .berealPublished(vibeSelected: false, vibeValue: nil, isBonusBeReal: false)
+            .beyourselfPublished(vibeSelected: false, vibeValue: nil, isBonusBeYourself: false)
             .properties
 
         XCTAssertTrue(

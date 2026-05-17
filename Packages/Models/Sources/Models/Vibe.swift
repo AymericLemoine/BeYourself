@@ -1,6 +1,6 @@
 import Foundation
 
-/// The 8 vibes a user can tag their BeReal with. Single source of truth for
+/// The 8 vibes a user can tag their BeYourself with. Single source of truth for
 /// the entire app — every layer (Models, API, DesignSystem, App) imports this
 /// type. The enum holds *pure data* (strings + a hex color int) so it can
 /// stay in the dep-free Models package; SwiftUI `Color` resolution lives in

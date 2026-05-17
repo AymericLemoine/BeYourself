@@ -1,13 +1,13 @@
 import SwiftUI
 
-/// One BeReal tile in the Vibe Room grid — a 3:4 photo + small PIP overlay
+/// One BeYourself tile in the Vibe Room grid — a 3:4 photo + small PIP overlay
 /// and a bottom strip carrying the friend's avatar, username, an optional
 /// unread-DM badge tinted with the room's vibe color, and a chevron.
 ///
 /// When `pageCount > 1` the tile becomes a horizontal carousel (paging
 /// `TabView`), with story-style segment indicators at the top mirroring the
 /// current page and a `BRMultiBadgePill` in the top-trailing showing the
-/// total number of extra BeReals. This matches the Figma `VibeRoomGridCell`
+/// total number of extra BeYourselfs. This matches the Figma `VibeRoomGridCell`
 /// component-set's `photos=multi-*` variants.
 ///
 /// Photo + PIP are `(Int) -> View` builders so the design system stays
@@ -19,7 +19,7 @@ public struct BRVibeRoomTile<Photo: View, PIP: View>: View {
     private let avatarFallback: BRAvatarInitial
     private let unreadCount: Int
     private let badgeColor: Color
-    /// Total BeReals this friend posted in this vibe today. Defaults to 1.
+    /// Total BeYourselfs this friend posted in this vibe today. Defaults to 1.
     /// When > 1 the tile renders as a paging carousel with story segments
     /// + multi badge.
     private let pageCount: Int
@@ -125,7 +125,7 @@ public struct BRVibeRoomTile<Photo: View, PIP: View>: View {
 
             self.pipView(at: index)
                 // Push PIP down so it doesn't collide with the story segments
-                // band when multi-BeReals is active.
+                // band when multi-BeYourselfs is active.
                 .padding(.top, self.isMulti ? 16 : BRSpacing.xs)
                 .padding(.leading, BRSpacing.xs)
         }

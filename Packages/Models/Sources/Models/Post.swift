@@ -1,6 +1,6 @@
 import Foundation
 
-/// A BeReal post in the feed. `vibeId` matches the lowercase rawValue of the
+/// A BeYourself post in the feed. `vibeId` matches the lowercase rawValue of the
 /// `DesignSystem.Vibe` enum (e.g. `"chill"`, `"hype"`); `nil` when the user
 /// didn't tag a vibe. The app layer resolves it to a UI vibe at render time.
 ///

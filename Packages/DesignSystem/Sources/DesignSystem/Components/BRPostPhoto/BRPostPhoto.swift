@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// The atomic BeReal photo block — main photo + selfie PIP (top-left).
+/// The atomic BeYourself photo block — main photo + selfie PIP (top-left).
 ///
 /// Renders at 3:4 aspect ratio with `BRRadius.xl` corners and a white-bordered
 /// 120×160 PIP inset 12pt from the top-leading edge. Nothing else.

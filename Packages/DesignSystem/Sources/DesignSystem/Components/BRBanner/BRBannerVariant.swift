@@ -18,7 +18,7 @@ public enum BRBannerVariant: Sendable, CaseIterable {
     public var defaultMessage: String {
         switch self {
         case .alert:            return "Turn on notifications so you don't miss anything."
-        case .vibeAnnouncement: return "Discover your friends' vibes by posting a BeReal."
+        case .vibeAnnouncement: return "Discover your friends' vibes by posting a BeYourself."
         }
     }
 

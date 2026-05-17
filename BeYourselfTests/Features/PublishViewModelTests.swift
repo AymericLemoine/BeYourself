@@ -16,7 +16,7 @@ final class PublishViewModelTests: XCTestCase {
 
     private func makeSUT(
         onClose: @escaping () -> Void = {},
-        onSend: @escaping (MyBeReal) -> Void = { _ in }
+        onSend: @escaping (MyBeYourself) -> Void = { _ in }
     ) -> PublishViewModel {
         PublishViewModel(
             myFeedService: self.myFeed,
@@ -80,10 +80,10 @@ final class PublishViewModelTests: XCTestCase {
     // `phase` for failure.
 
     func test_tapSend_invokesService_andCallsOnSend_onSuccess() async {
-        let posted = FeatureTestHelper.myBeReal()
+        let posted = FeatureTestHelper.myBeYourself()
         self.myFeed.publishResult = .success(posted)
         let exp = self.expectation(description: "onSend invoked")
-        var captured: MyBeReal?
+        var captured: MyBeYourself?
         let sut = self.makeSUT(onSend: {
             captured = $0
             exp.fulfill()
@@ -100,7 +100,7 @@ final class PublishViewModelTests: XCTestCase {
 
     func test_tapSend_returnsToEditing_onServiceFailure() async {
         self.myFeed.publishResult = .failure(FeatureTestHelper.TestError.boom)
-        var captured: MyBeReal?
+        var captured: MyBeYourself?
         let sut = self.makeSUT(onSend: { captured = $0 })
 
         sut.tapSend()
