@@ -1,4 +1,5 @@
 import SwiftUI
+import Models
 
 /// Vibe entry chip used on the publication screen — matches the Figma
 /// `VibePill` set (node 178:498, 9 variants = empty + 8 vibes).

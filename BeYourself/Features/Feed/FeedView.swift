@@ -2,35 +2,26 @@ import SwiftUI
 import DesignSystem
 import Models
 
-/// Home feed screen — a pure function of `viewModel.state`.
+/// Home feed screen.
 /// Matches the Figma home page (node 222:3329):
-/// status bar → nav bar (Home) → Mes Amis / Amis d'Amis tabs →
-/// vibe-announcement banner → list of posts → floating tab bar.
 struct FeedView: View {
     @ObservedObject var viewModel: FeedViewModel
-    @State private var selectedTab: BRTab = .home
-    @State private var feedFilter: FeedFilter = .mesAmis
-
-    enum FeedFilter: Hashable {
-        case mesAmis
-        case amisDamis
-    }
 
     var body: some View {
-        ZStack(alignment: .bottom) {
-            Color.brBgPrimary.ignoresSafeArea()
-            VStack(spacing: 0) {
-                self.navBar
-                self.feedTabs
-                self.content
-            }
-            self.floatingTabBar
+        VStack(spacing: .zero) {
+            self.navBar
+            self.feedTabs
+            self.content
         }
-        .preferredColorScheme(.dark)
-        .task { await self.viewModel.load() }
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .background(Color.brBgPrimary)
+        .task {
+            await self.viewModel.load()
+        }
     }
 
-    // MARK: - Nav Bar (BeReal. + send/bell pill)
+    // MARK: - Nav Bar
+    
     private var navBar: some View {
         ZStack {
             Text("BeReal.")
@@ -55,40 +46,47 @@ struct FeedView: View {
             }
         }
         .frame(height: 44)
+        .padding(.bottom, BRSpacing.sm)
     }
 
-    // MARK: - Mes Amis / Amis d'Amis tabs
+    // MARK: - Segmented control friends of my friends
+    
+    // Should be a segmented control but currently the view is the same between both items
     private var feedTabs: some View {
         HStack(spacing: 22) {
             Button {
-                self.feedFilter = .mesAmis
+                self.viewModel.feedFilter = .mesAmis
             } label: {
-                Text("Mes Amis")
+                Text("My Friends")
                     .font(.system(size: 16, weight: .semibold))
-                    .foregroundStyle(self.feedFilter == .mesAmis ? Color.brTextPrimary : Color.brTextTertiary)
+                    .foregroundStyle(self.viewModel.feedFilter == .mesAmis ? Color.brTextPrimary : Color.brTextTertiary)
             }
             .buttonStyle(.plain)
 
             Button {
-                self.feedFilter = .amisDamis
+                self.viewModel.feedFilter = .amisDamis
             } label: {
-                Text("Amis d'Amis")
+                Text("Friends of Friends")
                     .font(.system(size: 16, weight: .semibold))
-                    .foregroundStyle(self.feedFilter == .amisDamis ? Color.brTextPrimary : Color.brTextTertiary)
+                    .foregroundStyle(self.viewModel.feedFilter == .amisDamis ? Color.brTextPrimary : Color.brTextTertiary)
             }
             .buttonStyle(.plain)
         }
         .padding(.leading, 18)
-        .frame(maxWidth: .infinity, alignment: .leading)
+        .frame(maxWidth: .infinity, alignment: .center)
         .frame(height: 36)
+        .padding(.bottom, BRSpacing.xxs)
     }
 
     // MARK: - Content area — renders state
+    
     @ViewBuilder
     private var content: some View {
         switch self.viewModel.state {
         case .idle, .loading:
-            VStack {
+            // Didn't do a proper loading state as it is already in the BeReal. app
+            // And feed is already populated in order to not see a loading animation
+            VStack(spacing: .zero) {
                 Spacer()
                 ProgressView().tint(.white)
                 Spacer()
@@ -109,10 +107,10 @@ struct FeedView: View {
     private var emptyView: some View {
         VStack(spacing: BRSpacing.sm) {
             Spacer()
-            Text("Pas encore de BeReal")
+            Text("No BeReals yet")
                 .font(.system(size: 17, weight: .semibold))
                 .foregroundStyle(Color.brTextPrimary)
-            Text("Les BeReals de tes amis arrivent dès qu'ils publient.")
+            Text("Your friends' BeReals will appear as soon as they post.")
                 .font(.system(size: 14))
                 .foregroundStyle(Color.brTextSecondary)
                 .multilineTextAlignment(.center)
@@ -124,14 +122,14 @@ struct FeedView: View {
     private func errorView(_ message: String) -> some View {
         VStack(spacing: BRSpacing.sm) {
             Spacer()
-            Text("Quelque chose s'est mal passé")
+            Text("Something went wrong")
                 .font(.system(size: 17, weight: .semibold))
                 .foregroundStyle(Color.brTextPrimary)
             Text(message)
                 .font(.system(size: 13))
                 .foregroundStyle(Color.brTextSecondary)
                 .multilineTextAlignment(.center)
-            Button("Réessayer") {
+            Button("Try again") {
                 Task { await self.viewModel.refresh() }
             }
             .foregroundStyle(Color.brTextPrimary)
@@ -142,11 +140,12 @@ struct FeedView: View {
 
     private func feedList(_ rows: [PostRowDisplayViewModel]) -> some View {
         ScrollView {
-            VStack(spacing: BRSpacing.md) {
-                BRBanner(variant: .vibeAnnouncement) {
-                    self.viewModel.tapPublishCTA()
-                }
-                .padding(.horizontal, BRSpacing.md)
+            LazyVStack(spacing: BRSpacing.md) {
+                self.careModeBanner
+                    .padding(.horizontal, BRSpacing.md)
+
+                self.publishStatusHeader
+                    .padding(.horizontal, BRSpacing.md)
 
                 ForEach(rows) { row in
                     self.postRow(row)
@@ -155,6 +154,57 @@ struct FeedView: View {
                 // breathing room for floating tab bar
                 Color.clear.frame(height: 110)
             }
+        }
+    }
+
+    /// Care Mode banner — shows above the publish/carousel slot when one
+    /// or more friends are in Pattern Mélancolie. Renders nothing
+    /// otherwise. Variant flips on the number of friends in pattern per
+    /// `spec-care-mode.md` §5.2.
+    @ViewBuilder
+    private var careModeBanner: some View {
+        let patterns = self.viewModel.careModePatterns
+        if patterns.count == 1 {
+            BRCareModeBanner(variant: .single(patterns[0])) {
+                self.viewModel.tapCareModeBanner()
+            }
+        } else if patterns.count >= 2 {
+            BRCareModeBanner(variant: .multi(patterns)) {
+                self.viewModel.tapCareModeBanner()
+            }
+        }
+    }
+
+    /// Top-of-list slot — `BRBanner` inviting the user to post while they
+    /// haven't yet today; a discreet confirmation text once they have.
+    @ViewBuilder
+    private var publishStatusHeader: some View {
+        if self.viewModel.hasPostedToday, !self.viewModel.vibeRooms.isEmpty{
+            self.vibePulseCarousel
+        } else {
+            BRBanner(variant: .vibeAnnouncement) {
+                self.viewModel.tapPublishCTA()
+            }
+        }
+    }
+
+    /// Horizontal carousel of Vibe Room cards. Only one card per vibe with
+    /// 3+ friends sharing it. Hidden when the user hasn't posted yet or no
+    /// rooms are active.
+    private var vibePulseCarousel: some View {
+        ScrollView(.horizontal, showsIndicators: false) {
+            HStack(spacing: BRSpacing.xs) {
+                ForEach(self.viewModel.vibeRooms) { room in
+                    BRVibeRoomCard(
+                        vibe: room.vibe,
+                        avatars: room.avatars,
+                        totalFriends: room.totalFriends
+                    ) {
+                        self.viewModel.openRoom(room)
+                    }
+                }
+            }
+            .padding(.horizontal, BRSpacing.sm)
         }
     }
 
@@ -198,14 +248,4 @@ struct FeedView: View {
         }
     }
 
-    // MARK: - Floating Tab Bar
-    private var floatingTabBar: some View {
-        BRTabBar(
-            selected: self.$selectedTab,
-            profilePhotoURL: URL(string: "https://picsum.photos/seed/anyme-avatar/72/72"),
-            profileFallback: BRAvatarInitial(initial: "A", color: .brBrandAvatarGreen),
-            notifiedTabs: [.profile],
-            onCameraTap: { self.viewModel.tapPublishCTA() }
-        )
-    }
 }

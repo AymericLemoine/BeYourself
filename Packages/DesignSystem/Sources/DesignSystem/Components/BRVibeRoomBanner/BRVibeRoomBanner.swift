@@ -1,4 +1,5 @@
 import SwiftUI
+import Models
 
 /// Top banner of a Vibe Room inviting the user to send a collective vibe to
 /// the group. Matches the Figma `VibeRoomBanner` set (node 228:923, 8 vibe
@@ -25,7 +26,7 @@ public struct BRVibeRoomBanner: View {
                     .font(.system(size: 13, weight: .medium))
                     .foregroundStyle(Color.brTextPrimary)
                     .lineLimit(1)
-                Text("Un emoji que tout le monde reçoit")
+                Text("An emoji everyone receives")
                     .font(.system(size: 11, weight: .regular))
                     .foregroundStyle(Color.white.opacity(0.6))
                     .lineLimit(1)
@@ -48,7 +49,7 @@ public struct BRVibeRoomBanner: View {
 
     private var sendButton: some View {
         Button(action: self.action) {
-            Text("Envoyer")
+            Text("Send")
                 .font(.system(size: 13, weight: .medium))
                 .foregroundStyle(Color.brTextInverse)
                 .padding(.horizontal, BRRadius.md)

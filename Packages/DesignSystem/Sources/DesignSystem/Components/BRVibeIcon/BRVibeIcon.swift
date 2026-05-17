@@ -1,4 +1,5 @@
 import SwiftUI
+import Models
 
 /// Renders the vibe's icon using a SF Symbol — no asset shipping required.
 ///

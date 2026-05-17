@@ -1,4 +1,5 @@
 import Foundation
+import Models
 
 /// State variants for `BRPostFeed` — mirrors the Figma `Post BeReal` set
 /// (node 102:135) which exposes `state` × `vibe` properties.

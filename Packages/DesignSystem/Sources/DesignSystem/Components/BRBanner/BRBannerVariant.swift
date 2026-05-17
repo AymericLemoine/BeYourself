@@ -17,16 +17,16 @@ public enum BRBannerVariant: Sendable, CaseIterable {
     /// Default message copy when the consumer doesn't override it.
     public var defaultMessage: String {
         switch self {
-        case .alert:            return "Active les notifications pour ne rien manquer."
-        case .vibeAnnouncement: return "Découvre la vibe de tes amis en publiant un BeReal."
+        case .alert:            return "Turn on notifications so you don't miss anything."
+        case .vibeAnnouncement: return "Discover your friends' vibes by posting a BeReal."
         }
     }
 
     /// Action button label.
     public var actionLabel: String {
         switch self {
-        case .alert:            return "Activer"
-        case .vibeAnnouncement: return "Publier"
+        case .alert:            return "Turn on"
+        case .vibeAnnouncement: return "Post"
         }
     }
 }

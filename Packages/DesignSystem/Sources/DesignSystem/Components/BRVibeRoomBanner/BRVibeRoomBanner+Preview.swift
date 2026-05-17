@@ -1,4 +1,5 @@
 import SwiftUI
+import Models
 
 #Preview("All vibes") {
     ScrollView {

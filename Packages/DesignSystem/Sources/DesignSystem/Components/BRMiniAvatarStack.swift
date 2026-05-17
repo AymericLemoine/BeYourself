@@ -1,4 +1,5 @@
 import SwiftUI
+import Models
 
 /// Horizontal stack of overlapping 22pt avatars (BeReal Vibe Pulse pattern).
 ///

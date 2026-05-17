@@ -1,4 +1,5 @@
 import SwiftUI
+import Models
 
 private let demoAvatars: [BRAvatarInitial] = [
     .init(initial: "M", color: .brAvatarPaletteRed),

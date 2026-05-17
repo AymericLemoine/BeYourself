@@ -1,0 +1,16 @@
+{
+  "conversations": {
+    "user-marie": [
+      { "id": "m-001", "is_from_me": false, "posted_at": "2026-05-16T11:32:00Z", "type": "system",  "body": "You share the same vibe." },
+      { "id": "m-002", "is_from_me": false, "posted_at": "2026-05-16T11:32:14Z", "type": "text",    "body": "Bro today's coffee was insane" },
+      { "id": "m-003", "is_from_me": true,  "posted_at": "2026-05-16T11:33:02Z", "type": "text",    "body": "For real — whose place are you at?" },
+      { "id": "m-004", "is_from_me": false, "posted_at": "2026-05-16T11:33:21Z", "type": "sticker", "body": "I'm at the cofee shop" },
+      { "id": "m-005", "is_from_me": true,  "posted_at": "2026-05-16T11:33:48Z", "type": "text",    "body": "haha sooo good :)" }
+    ],
+    "user-ana": [
+      { "id": "a-001", "is_from_me": false, "posted_at": "2026-05-16T11:12:00Z", "type": "text",    "body": "Busy day but I'm hanging in there." },
+      { "id": "a-002", "is_from_me": true,  "posted_at": "2026-05-16T11:14:00Z", "type": "sticker", "body": "heart.fill" },
+      { "id": "a-003", "is_from_me": false, "posted_at": "2026-05-16T11:15:00Z", "type": "text",    "body": "Thanks for taking the time" }
+    ]
+  }
+}

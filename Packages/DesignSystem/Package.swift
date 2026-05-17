@@ -9,12 +9,14 @@ let package = Package(
     ],
     dependencies: [
         .package(url: "https://github.com/airbnb/lottie-spm.git", from: "4.5.0"),
+        .package(path: "../Models"),
     ],
     targets: [
         .target(
             name: "DesignSystem",
             dependencies: [
                 .product(name: "Lottie", package: "lottie-spm"),
+                "Models",
             ],
             resources: [
                 .process("Resources"),

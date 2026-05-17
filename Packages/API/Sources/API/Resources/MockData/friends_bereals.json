@@ -1,0 +1,182 @@
+{
+  "unread_by_vibe": {
+    "evasion": 0,
+    "hype": 0,
+    "melancolie": 0
+  },
+  "today": [
+    {
+      "id": "fb-001",
+      "user": {
+        "id": "user-marie",
+        "username": "marie",
+        "is_verified": false,
+        "avatar": { "url": "https://picsum.photos/seed/marie-avatar/72/72", "initial": "M", "palette": "red" }
+      },
+      "vibe_id": "evasion",
+      "posted_at": "2026-05-16T08:42:00Z",
+      "photo_url": "https://picsum.photos/seed/marie-photo/600/800",
+      "pip_url": "https://picsum.photos/seed/marie-pip/200/280",
+      "unread_dm_count": 2
+    },
+    {
+      "id": "fb-002",
+      "user": {
+        "id": "user-thomas",
+        "username": "thomas_x",
+        "is_verified": false,
+        "avatar": { "url": "https://picsum.photos/seed/thomas-avatar/72/72", "initial": "T", "palette": "blue" }
+      },
+      "vibe_id": "evasion",
+      "posted_at": "2026-05-16T09:15:00Z",
+      "photo_url": "https://picsum.photos/seed/thomas-photo/600/800",
+      "pip_url": "https://picsum.photos/seed/thomas-pip/200/280"
+    },
+    {
+      "id": "fb-003",
+      "user": {
+        "id": "user-lena",
+        "username": "lena",
+        "is_verified": false,
+        "avatar": { "url": "https://picsum.photos/seed/lena-avatar/72/72", "initial": "L", "palette": "orange" }
+      },
+      "vibe_id": "evasion",
+      "posted_at": "2026-05-16T09:28:00Z",
+      "photo_url": "https://picsum.photos/seed/lena-photo/600/800",
+      "pip_url": "https://picsum.photos/seed/lena-pip/200/280",
+      "unread_dm_count": 1
+    },
+    {
+      "id": "fb-004",
+      "user": {
+        "id": "user-samir",
+        "username": "samir",
+        "is_verified": false,
+        "avatar": { "url": null, "initial": "S", "palette": "green" }
+      },
+      "vibe_id": "evasion",
+      "posted_at": "2026-05-16T10:01:00Z",
+      "photo_url": "https://picsum.photos/seed/samir-photo/600/800",
+      "pip_url": "https://picsum.photos/seed/samir-pip/200/280"
+    },
+    {
+      "id": "fb-005",
+      "user": {
+        "id": "user-rio",
+        "username": "rio",
+        "is_verified": false,
+        "avatar": { "url": "https://picsum.photos/seed/rio-avatar/72/72", "initial": "R", "palette": "purple" }
+      },
+      "vibe_id": "hype",
+      "posted_at": "2026-05-16T07:33:00Z",
+      "photo_url": "https://picsum.photos/seed/rio-photo/600/800",
+      "pip_url": "https://picsum.photos/seed/rio-pip/200/280"
+    },
+    {
+      "id": "fb-006",
+      "user": {
+        "id": "user-paul",
+        "username": "paul",
+        "is_verified": false,
+        "avatar": { "url": "https://picsum.photos/seed/paul-avatar/72/72", "initial": "P", "palette": "redDeep" }
+      },
+      "vibe_id": "hype",
+      "posted_at": "2026-05-16T07:48:00Z",
+      "photo_url": "https://picsum.photos/seed/paul-photo/600/800",
+      "pip_url": "https://picsum.photos/seed/paul-pip/200/280"
+    },
+    {
+      "id": "fb-007",
+      "user": {
+        "id": "user-jules",
+        "username": "jules",
+        "is_verified": true,
+        "avatar": { "url": "https://picsum.photos/seed/jules-avatar/72/72", "initial": "J", "palette": "blue" }
+      },
+      "vibe_id": "hype",
+      "posted_at": "2026-05-16T08:02:00Z",
+      "photo_url": "https://picsum.photos/seed/jules-photo/600/800",
+      "pip_url": "https://picsum.photos/seed/jules-pip/200/280"
+    },
+    {
+      "id": "fb-008",
+      "user": {
+        "id": "user-ana",
+        "username": "ana",
+        "is_verified": false,
+        "avatar": { "url": "https://picsum.photos/seed/ana-avatar/72/72", "initial": "A", "palette": "red" }
+      },
+      "vibe_id": "melancolie",
+      "posted_at": "2026-05-16T11:12:00Z",
+      "photo_url": "https://picsum.photos/seed/ana-photo/600/800",
+      "pip_url": "https://picsum.photos/seed/ana-pip/200/280",
+      "unread_dm_count": 5
+    },
+    {
+      "id": "fb-009",
+      "user": {
+        "id": "user-kai",
+        "username": "kai",
+        "is_verified": false,
+        "avatar": { "url": null, "initial": "K", "palette": "orange" }
+      },
+      "vibe_id": "melancolie",
+      "posted_at": "2026-05-16T11:34:00Z",
+      "photo_url": "https://picsum.photos/seed/kai-photo/600/800",
+      "pip_url": "https://picsum.photos/seed/kai-pip/200/280"
+    },
+    {
+      "id": "fb-010",
+      "user": {
+        "id": "user-noa",
+        "username": "noa",
+        "is_verified": false,
+        "avatar": { "url": "https://picsum.photos/seed/noa-avatar/72/72", "initial": "N", "palette": "purple" }
+      },
+      "vibe_id": "melancolie",
+      "posted_at": "2026-05-16T13:01:00Z",
+      "photo_url": "https://picsum.photos/seed/noa-photo/600/800",
+      "pip_url": "https://picsum.photos/seed/noa-pip/200/280"
+    },
+    {
+      "id": "fb-011",
+      "user": {
+        "id": "user-marie",
+        "username": "marie",
+        "is_verified": false,
+        "avatar": { "url": "https://picsum.photos/seed/marie-avatar/72/72", "initial": "M", "palette": "red" }
+      },
+      "vibe_id": "evasion",
+      "posted_at": "2026-05-16T13:24:00Z",
+      "photo_url": "https://picsum.photos/seed/marie-bonus1/600/800",
+      "pip_url": "https://picsum.photos/seed/marie-bonus1-pip/200/280",
+      "unread_dm_count": 1
+    },
+    {
+      "id": "fb-012",
+      "user": {
+        "id": "user-marie",
+        "username": "marie",
+        "is_verified": false,
+        "avatar": { "url": "https://picsum.photos/seed/marie-avatar/72/72", "initial": "M", "palette": "red" }
+      },
+      "vibe_id": "evasion",
+      "posted_at": "2026-05-16T16:48:00Z",
+      "photo_url": "https://picsum.photos/seed/marie-bonus2/600/800",
+      "pip_url": "https://picsum.photos/seed/marie-bonus2-pip/200/280"
+    },
+    {
+      "id": "fb-013",
+      "user": {
+        "id": "user-ana",
+        "username": "ana",
+        "is_verified": false,
+        "avatar": { "url": "https://picsum.photos/seed/ana-avatar/72/72", "initial": "A", "palette": "red" }
+      },
+      "vibe_id": "melancolie",
+      "posted_at": "2026-05-16T18:02:00Z",
+      "photo_url": "https://picsum.photos/seed/ana-bonus1/600/800",
+      "pip_url": "https://picsum.photos/seed/ana-bonus1-pip/200/280"
+    }
+  ]
+}

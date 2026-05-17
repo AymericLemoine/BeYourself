@@ -1,4 +1,5 @@
 import SwiftUI
+import Models
 
 /// Picker row representing one vibe — matches the Figma `VibeCell` set
 /// (node 156:416, 16 variants = 8 vibes × {default, selected}).

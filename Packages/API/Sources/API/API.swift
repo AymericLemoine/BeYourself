@@ -14,8 +14,19 @@
 
 import Foundation
 
-public enum APIError: Error, Equatable {
+public enum APIError: Error, Equatable, LocalizedError {
     case notFound
     case decodingFailed(String)
     case simulatedFailure
+
+    public var errorDescription: String? {
+        switch self {
+        case .notFound:
+            return "Fichier introuvable dans le bundle."
+        case .decodingFailed(let detail):
+            return "Échec de décodage : \(detail)"
+        case .simulatedFailure:
+            return "Erreur simulée (mock)."
+        }
+    }
 }

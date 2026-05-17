@@ -1,10 +1,12 @@
 import SwiftUI
-import DesignSystem
 import Models
 
-extension AvatarPalette {
-    /// Resolves an `AvatarPalette` value (data layer) to its concrete
-    /// `Color` from the design system.
+/// Bridges the data-layer `AvatarPalette` enum to the design-system palette
+/// colors. Lives in DesignSystem (not the app target) so any DS component
+/// — `BRAvatar`, `BRCareModeBanner`, etc. — can resolve a fallback chip
+/// directly from a `User.avatar`.
+public extension AvatarPalette {
+    /// Resolves an `AvatarPalette` value to its concrete `Color`.
     var color: Color {
         switch self {
         case .userGreen: return .brBrandAvatarGreen
@@ -18,8 +20,9 @@ extension AvatarPalette {
     }
 }
 
-extension Avatar {
-    /// Fallback chip passed to `BRAvatar` when `url` is `nil` or while the photo loads.
+public extension Avatar {
+    /// Fallback chip passed to `BRAvatar` when `url` is `nil` or while the
+    /// photo loads.
     var brFallback: BRAvatarInitial {
         BRAvatarInitial(initial: self.initial, color: self.palette.color)
     }

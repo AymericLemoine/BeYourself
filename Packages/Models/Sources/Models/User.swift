@@ -5,20 +5,17 @@ import Foundation
 public struct User: Identifiable, Codable, Hashable, Sendable {
     public let id: String
     public let username: String
-    public let displayName: String
     public let isVerified: Bool
     public let avatar: Avatar
 
     public init(
         id: String,
         username: String,
-        displayName: String,
         isVerified: Bool,
         avatar: Avatar
     ) {
         self.id = id
         self.username = username
-        self.displayName = displayName
         self.isVerified = isVerified
         self.avatar = avatar
     }

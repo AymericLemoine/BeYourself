@@ -1,4 +1,5 @@
 import SwiftUI
+import Models
 
 /// Surface banner used at the top of feature screens to signal a state or
 /// prompt an action (e.g. "Active les notifications", "Découvre la vibe…").

@@ -1,4 +1,5 @@
 import SwiftUI
+import Models
 
 private let demoAvatarFallback = BRAvatarInitial(initial: "A", color: .brBrandAvatarGreen)
 private let demoAvatarPhotoURL = URL(string: "https://picsum.photos/seed/anyme-avatar/72/72")

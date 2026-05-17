@@ -1,0 +1,13 @@
+{
+  "friends_in_pattern": [
+    {
+      "user": {
+        "id": "user-ana",
+        "username": "ana",
+        "is_verified": false,
+        "avatar": { "url": "https://picsum.photos/seed/ana-avatar/72/72", "initial": "A", "palette": "red" }
+      },
+      "days_in_pattern": 3
+    }
+  ]
+}

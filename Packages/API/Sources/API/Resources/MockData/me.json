@@ -1,0 +1,30 @@
+{
+  "user": {
+    "id": "user-anyme",
+    "username": "anyme",
+    "is_verified": true,
+    "avatar": {
+      "url": "https://picsum.photos/seed/anyme-avatar/72/72",
+      "initial": "A",
+      "palette": "userGreen"
+    }
+  },
+  "bereals": [
+    {
+      "id": "mine-2026-05-14",
+      "photo_url": "https://picsum.photos/seed/anyme-yesterday-back/800/1066",
+      "pip_url": "https://picsum.photos/seed/anyme-yesterday-front/240/320",
+      "posted_at": "2026-05-14T17:42:00Z",
+      "vibe_id": "focus",
+      "audience": "friends"
+    },
+    {
+      "id": "mine-2026-05-13",
+      "photo_url": "https://picsum.photos/seed/anyme-twodays-back/800/1066",
+      "pip_url": "https://picsum.photos/seed/anyme-twodays-front/240/320",
+      "posted_at": "2026-05-13T08:11:00Z",
+      "vibe_id": "evasion",
+      "audience": "everyone"
+    }
+  ]
+}

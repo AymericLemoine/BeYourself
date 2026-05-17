@@ -7,7 +7,7 @@ import SwiftUI
 /// 2. **`BRPostPhoto`** with caller-driven overlays:
 ///    - `BRVibePill` top-right (when `state == .withVibe`)
 ///    - RealMojis bottom-left (when `state.showsRealmojis`)
-/// 3. **Comments footer** — "Voir les N commentaires" + last 2 comments
+/// 3. **Comments footer** — "See the N commentaries" + last 2 comments
 ///
 /// States via `BRPostFeedState`:
 /// - `.default` — full layout
@@ -206,7 +206,7 @@ public struct BRPostFeed<Photo: View, PIP: View>: View {
             return "Voir le commentaire"
             
         default:
-            return "Voir les \(self.commentsCount) commentaires"
+            return "See the \(self.commentsCount) commentaries"
         }
     }
 

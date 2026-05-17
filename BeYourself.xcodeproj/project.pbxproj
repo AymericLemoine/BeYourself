@@ -10,6 +10,7 @@
 		B0102D212FB5E0000072C9EF /* Models in Frameworks */ = {isa = PBXBuildFile; productRef = B0102D112FB5E0000072C9EF /* Models */; };
 		B0102D222FB5E0000072C9EF /* API in Frameworks */ = {isa = PBXBuildFile; productRef = B0102D122FB5E0000072C9EF /* API */; };
 		B0102D232FB5E0000072C9EF /* DesignSystem in Frameworks */ = {isa = PBXBuildFile; productRef = B0102D132FB5E0000072C9EF /* DesignSystem */; };
+		B0102D242FB5E0000072C9EF /* Tracking in Frameworks */ = {isa = PBXBuildFile; productRef = B0102D142FB5E0000072C9EF /* Tracking */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -33,6 +34,7 @@
 		B0102C292FB5E0000072C9EF /* API */ = {isa = PBXFileReference; lastKnownFileType = wrapper; path = API; sourceTree = "<group>"; };
 		B0102C2A2FB5E0000072C9EF /* DesignSystem */ = {isa = PBXFileReference; lastKnownFileType = wrapper; path = DesignSystem; sourceTree = "<group>"; };
 		B0102C2B2FB5E0000072C9EF /* Models */ = {isa = PBXFileReference; lastKnownFileType = wrapper; path = Models; sourceTree = "<group>"; };
+		B0102C2D2FB5E0000072C9EF /* Tracking */ = {isa = PBXFileReference; lastKnownFileType = wrapper; path = Tracking; sourceTree = "<group>"; };
 		B0DFD73F2FB5C26E00FD3885 /* BeYourself.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = BeYourself.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		B0DFD74C2FB5C26F00FD3885 /* BeYourselfTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = BeYourselfTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		B0DFD7562FB5C26F00FD3885 /* BeYourselfUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = BeYourselfUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -64,6 +66,7 @@
 				B0102D212FB5E0000072C9EF /* Models in Frameworks */,
 				B0102D222FB5E0000072C9EF /* API in Frameworks */,
 				B0102D232FB5E0000072C9EF /* DesignSystem in Frameworks */,
+				B0102D242FB5E0000072C9EF /* Tracking in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -90,6 +93,7 @@
 				B0102C292FB5E0000072C9EF /* API */,
 				B0102C2A2FB5E0000072C9EF /* DesignSystem */,
 				B0102C2B2FB5E0000072C9EF /* Models */,
+				B0102C2D2FB5E0000072C9EF /* Tracking */,
 			);
 			path = Packages;
 			sourceTree = "<group>";
@@ -138,6 +142,7 @@
 				B0102D112FB5E0000072C9EF /* Models */,
 				B0102D122FB5E0000072C9EF /* API */,
 				B0102D132FB5E0000072C9EF /* DesignSystem */,
+				B0102D142FB5E0000072C9EF /* Tracking */,
 			);
 			productName = BeYourself;
 			productReference = B0DFD73F2FB5C26E00FD3885 /* BeYourself.app */;
@@ -225,6 +230,7 @@
 				B0102D012FB5E0000072C9EF /* XCLocalSwiftPackageReference "Packages/Models" */,
 				B0102D022FB5E0000072C9EF /* XCLocalSwiftPackageReference "Packages/API" */,
 				B0102D032FB5E0000072C9EF /* XCLocalSwiftPackageReference "Packages/DesignSystem" */,
+				B0102D042FB5E0000072C9EF /* XCLocalSwiftPackageReference "Packages/Tracking" */,
 			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = B0DFD7402FB5C26E00FD3885 /* Products */;
@@ -650,6 +656,10 @@
 			isa = XCLocalSwiftPackageReference;
 			relativePath = Packages/DesignSystem;
 		};
+		B0102D042FB5E0000072C9EF /* XCLocalSwiftPackageReference "Packages/Tracking" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = Packages/Tracking;
+		};
 /* End XCLocalSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
@@ -664,6 +674,10 @@
 		B0102D132FB5E0000072C9EF /* DesignSystem */ = {
 			isa = XCSwiftPackageProductDependency;
 			productName = DesignSystem;
+		};
+		B0102D142FB5E0000072C9EF /* Tracking */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = Tracking;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};

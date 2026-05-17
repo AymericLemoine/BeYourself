@@ -10,17 +10,17 @@ public enum BRTab: Hashable, CaseIterable, Sendable {
 
     public var title: String {
         switch self {
-        case .home:     
-            return "Accueil"
-            
+        case .home:
+            return "Home"
+
         case .friends:
-            return "Amis"
-            
+            return "Friends"
+
         case .memories:
             return "Memories"
-            
+
         case .profile:
-            return "Profil"
+            return "Profile"
         }
     }
 

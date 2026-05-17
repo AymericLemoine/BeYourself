@@ -1,4 +1,5 @@
 import SwiftUI
+import Models
 
 /// Compact card shown in the home-feed Vibe Pulse carousel — one per active
 /// Room. Matches the Figma `VibeRoomCard` set (node 190:502, 8 variants).
